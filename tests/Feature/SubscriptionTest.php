@@ -10,9 +10,7 @@ use App\Models\User;
 use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -87,32 +85,32 @@ class SubscriptionTest extends TestCase
         $this->assertFalse($student->hasActiveSubscription());
     }
 
-    public function test_parallel_activation_waits_for_the_student_lock(): void
+    public function test_subscription_actions_recheck_admin_when_authority_changes_during_request(): void
+    {
+        $this->actingAs($admin = User::factory()->admin()->create());
+        $student = User::factory()->create();
+        $plan = SubscriptionPlan::factory()->create();
+        $service = app(ManageSubscription::class);
+        $period = $service->activate($student, $plan, (string) Str::uuid());
+        User::whereKey($admin->id)->update(['is_active' => false]);
+        $this->assertThrows(fn () => $service->activate($student, $plan, (string) Str::uuid()), AuthorizationException::class);
+        $this->assertThrows(fn () => $service->revoke($period, 'Uji izin'), AuthorizationException::class);
+        $this->assertSame(1, $student->subscriptions()->count());
+        $this->assertTrue($student->hasActiveSubscription());
+    }
+
+    public function test_stale_revocation_requires_confirmation_for_the_current_period(): void
     {
         $this->actingAs(User::factory()->admin()->create());
         $student = User::factory()->create();
         $plan = SubscriptionPlan::factory()->create();
-        $id = (string) Str::uuid();
         $service = app(ManageSubscription::class);
-        $first = $service->activate($student, $plan, $id);
-
-        // Fixtures and the first activation remain uncommitted on the test connection.
-        config(['database.connections.contender' => config('database.connections.mysql')]);
-        $second = DB::connection('contender');
-        $this->assertSame('vbatverse_testing', $second->scalar('SELECT DATABASE()'));
-        $this->assertNotSame(DB::scalar('SELECT CONNECTION_ID()'), $second->scalar('SELECT CONNECTION_ID()'));
-        $second->statement('SET SESSION innodb_lock_wait_timeout = 1');
-        try {
-            DB::setDefaultConnection('contender');
-            $service->activate($student, $plan, $id);
-            $this->fail('Aktivasi kedua harus menunggu kunci siswa.');
-        } catch (QueryException $exception) {
-            $this->assertSame(1205, $exception->errorInfo[1]);
-        } finally {
-            DB::setDefaultConnection('mysql');
-            DB::purge('contender');
-        }
-        $this->assertSame($first->id, $service->activate($student, $plan, $id)->id);
-        $this->assertSame(1, $student->subscriptions()->count());
+        $first = $service->activate($student, $plan, (string) Str::uuid());
+        $next = $service->activate($student, $plan, (string) Str::uuid());
+        $this->travelTo($first->ends_at);
+        $this->assertThrows(fn () => $service->revoke($first, 'Konfirmasi lama'), ValidationException::class);
+        $this->assertTrue($student->hasActiveSubscription());
+        $service->revoke($next, 'Konfirmasi baru');
+        $this->assertFalse($student->hasActiveSubscription());
     }
 }

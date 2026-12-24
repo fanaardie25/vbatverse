@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Actions\SaveContent;
 use App\Filament\Resources\Categories\Pages\ManageCategories;
 use App\Filament\Resources\Chapters\Pages\ManageChapters;
 use App\Filament\Resources\Courses\Pages\ManageCourses;
@@ -14,6 +15,7 @@ use App\Models\User;
 use App\Support\YouTube;
 use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -89,5 +91,14 @@ class ContentTest extends TestCase
         Livewire::test(ManageLessons::class)->callAction(TestAction::make('edit')->table($lesson), ['kind' => 'video', 'youtube_url' => 'https://youtu.be/aB3d_5-8Jkk'])->assertHasNoActionErrors();
         $this->assertNull($lesson->refresh()->body);
         $this->assertSame('aB3d_5-8Jkk', $lesson->youtube_id);
+    }
+
+    public function test_content_save_rechecks_admin_after_role_change_during_request(): void
+    {
+        $this->actingAs($admin = User::factory()->admin()->create());
+        $course = Course::factory()->create();
+        User::whereKey($admin->id)->update(['role' => 'student']);
+        $this->assertThrows(fn () => app(SaveContent::class)->handle($course, ['title' => 'Perubahan tanpa izin'], 'data'), AuthorizationException::class);
+        $this->assertSame($course->title, $course->fresh()->title);
     }
 }

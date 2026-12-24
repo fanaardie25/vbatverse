@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Models\Chapter;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\User;
 use App\Support\YouTube;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -17,7 +18,8 @@ class SaveContent
         $chapter = $record instanceof Lesson ? Chapter::findOrFail($record->chapter_id ?? $data['chapter_id']) : null;
 
         return DB::transaction(function () use ($chapter, $record, $data, $path) {
-            Gate::authorize($record->exists ? 'update' : 'create', $record->exists ? $record : $record::class);
+            $actor = User::sharedLock()->find(auth()->id());
+            Gate::forUser($actor)->authorize($record->exists ? 'update' : 'create', $record->exists ? $record : $record::class);
             if ($record instanceof Lesson) {
 
                 $courseId = $chapter->course_id;

@@ -10,6 +10,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Validation\ValidationException;
 
 class SubscriptionResource extends Resource
 {
@@ -40,7 +41,15 @@ class SubscriptionResource extends Resource
                     ->modalHeading('Cabut seluruh sisa akses premium')
                     ->modalDescription('Semua periode berjalan dan mendatang untuk siswa ini akan dicabut sekarang. Riwayat tetap tersimpan.')
                     ->modalSubmitActionLabel('Cabut akses')->schema([Textarea::make('reason')->label('Alasan')->required()->maxLength(500)])
-                    ->action(fn (Subscription $record, array $data) => app(ManageSubscription::class)->revoke($record, $data['reason']))])
+                    ->action(function (Subscription $record, array $data, $livewire) {
+                        try {
+                            app(ManageSubscription::class)->revoke($record, $data['reason']);
+                        } catch (ValidationException $exception) {
+                            $path = $livewire->getSchema($livewire->getMountedActionSchemaName())->getStatePath();
+                            throw ValidationException::withMessages(["$path.reason" => $exception->errors()['reason']]);
+                        }
+                    }),
+            ])
             ->defaultSort('id', 'desc');
     }
 

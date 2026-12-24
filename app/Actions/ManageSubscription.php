@@ -21,6 +21,7 @@ class ManageSubscription
 
         return DB::transaction(function () use ($student, $plan, $operationId) {
             $student = User::lockForUpdate()->findOrFail($student->id);
+            Gate::forUser(User::sharedLock()->findOrFail(auth()->id()))->authorize('create', Subscription::class);
             $existing = Subscription::where('operation_id', $operationId)->first();
             if ($existing) {
                 if ($existing->user_id !== $student->id || $existing->subscription_plan_id !== $plan->id || $existing->activated_by !== auth()->id()) {
@@ -57,10 +58,13 @@ class ManageSubscription
         }
         DB::transaction(function () use ($period, $reason) {
             $student = User::lockForUpdate()->findOrFail($period->user_id);
+            Gate::forUser(User::sharedLock()->findOrFail(auth()->id()))->authorize('update', $period);
             $now = now();
             $remaining = $student->subscriptions()->whereNull('revoked_at')->where('ends_at', '>', $now);
             if (! (clone $remaining)->whereKey($period->id)->exists()) {
-                return;
+                throw ValidationException::withMessages([
+                    'reason' => 'Periode ini sudah berakhir atau dicabut. Tutup formulir dan periksa periode aktif terbaru sebelum mengonfirmasi ulang.',
+                ]);
             }
             $remaining->update(['revoked_at' => $now, 'revoked_by' => auth()->id(), 'reason' => $reason]);
         }, 3);
