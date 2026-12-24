@@ -82,6 +82,6 @@ class QuizAdminTest extends TestCase
         $quiz->update(['title' => 'Draf saya']);
         $this->seed(QuizSeeder::class);
         $this->assertSame(1, Quiz::count());
-        $this->assertSame('Draf saya',$quiz->fresh()->title);
+        $this->assertSame('Draf saya', $quiz->fresh()->title);
     }
 }

@@ -19,4 +19,18 @@ trait CreatesLearningCourse
 
         return [$student, $course, $lesson, $enrollment];
     }
+
+    protected function quizFor(Lesson $lesson): array
+    {
+        $quiz = $lesson->quiz()->create(['title' => 'Contoh uji nilai', 'pass_percent' => 67, 'status' => 'published']);
+        $keys = [];
+        $wrong = [];
+        foreach (range(1, 3) as $i) {
+            $question = $quiz->questions()->create(['prompt' => 'Pertanyaan '.$i, 'position' => $i]);
+            $keys[$question->id] = $question->options()->create(['position' => 1, 'label' => 'Pilihan A', 'is_correct' => true])->id;
+            $wrong[$question->id] = $question->options()->create(['position' => 2, 'label' => 'Pilihan B', 'is_correct' => false])->id;
+        }
+
+        return [$quiz, $keys, $wrong];
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\QuizAttempt;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
@@ -168,6 +169,9 @@ class AccountController extends Controller
         $bookmarks = $student->bookmarks()->with('lesson.chapter.course')->latest('id')->get()
             ->filter(fn ($item) => $student->can('learn', $item->lesson));
 
-        return view('account.profile', compact('period', 'endsAt', 'courses', 'bookmarks'));
+        $history = QuizAttempt::where('user_id', $student->id)->whereNotNull('submitted_at')
+            ->latest('submitted_at')->latest('id')->paginate(10, ['*'], 'riwayat')->fragment('riwayat-kuis');
+
+        return view('account.profile', compact('period', 'endsAt', 'courses', 'bookmarks', 'history'));
     }
 }

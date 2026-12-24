@@ -1,6 +1,6 @@
 # Rancangan database MySQL
 
-Status sampai M2. Starter memiliki migration users, password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches dan failed_jobs. Ketiga migration bawaan sudah dijalankan di vbatverse_local dan vbatverse_testing pada M0. Migrasi M1 menambahkan role dan is_active dengan indeks gabungan di users. Tiga migration M2 menambahkan categories, courses, chapters, lessons, subscription_plans, subscriptions dan enrollments. Tabel setelah enrollments masih usulan.
+Status sampai M3. Starter memiliki migration users, password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches dan failed_jobs. Ketiga migration bawaan sudah dijalankan di vbatverse_local dan vbatverse_testing pada M0. Migrasi M1 menambahkan role dan is_active dengan indeks gabungan di users. Tiga migration M2 menambahkan categories, courses, chapters, lessons, subscription_plans, subscriptions dan enrollments. M3 menambah last_lesson_id pada enrollments serta lesson_progress, bookmarks, quizzes, questions, question_options, quiz_attempts dan quiz_answers. Tabel mulai simulation_cases masih usulan.
 
 ## Relasi dan batas data
 
@@ -14,9 +14,9 @@ Gunakan primary key id, foreign key eksplisit, InnoDB, utf8mb4 dan timestamp UTC
 | categories | name, slug unik. Tolak penghapusan jika masih terpakai. |
 | courses | category_id, title, slug unik, summary, access_type free atau premium, status. Indeks status dan category_id. |
 | chapters, lessons | chapters.course_id dan lessons.chapter_id. Masing-masing punya title, position, status, urutan unik per induk. Pelajaran menyimpan kind, body atau youtube_id sesuai jenis. |
-| enrollments | user_id dan course_id unik berpasangan, enrolled_at. last_lesson_id direncanakan untuk M3 dan harus milik kursus itu. |
+| enrollments | user_id dan course_id unik berpasangan, enrolled_at. last_lesson_id opsional harus milik kursus itu dan dicek lagi terhadap pelajaran yang terbit. |
 | lesson_progress, bookmarks | Pasangan unik user_id dan lesson_id pada masing-masing tabel. Progres menyimpan completed_at. Bookmark dilepas oleh pemilik. |
-| quizzes | lesson_id unik, title, pass_percent antara 0 dan 100, status. |
+| quizzes | lesson_id unik, title, pass_percent antara 0 dan 100, status, revision untuk mendeteksi penyimpanan dari formulir lama. |
 | questions, question_options | questions.quiz_id, prompt, position. Opsi memiliki question_id, label, position dan is_correct. Validasi satu jawaban benar saat terbit. |
 | quiz_attempts | user_id, quiz_id, snapshot JSON privat, started_at, submitted_at, correct_count, question_count, passed. Indeks siswa, kuis dan waktu. |
 | quiz_answers | quiz_attempt_id, question_key, option_key, is_correct. Unik per percobaan dan soal. Kunci mengacu pada salinan soal. |

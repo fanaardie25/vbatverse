@@ -1,6 +1,15 @@
 # VBATVERSE
 
-Platform belajar servis HP berbasis Laravel. M2 menyediakan akun siswa, pengelolaan materi dan langganan manual di Filament, serta pembelajaran lewat tautan kursus. Katalog dan progres masuk M3.
+Platform belajar servis HP berbasis Laravel. M3 menyediakan katalog, progres, bookmark dan kuis yang dikelola pengajar di Filament. Langganan bulanan diaktifkan secara manual.
+
+## Belajar dan mengelola kuis
+
+- Buka [katalog kursus](http://127.0.0.1:8085/courses) atau pilih **Lihat katalog kursus** di halaman masuk. Pengunjung dapat menyaring kursus terbit menurut kategori dan akses. Bila hanya ada draf, katalog kosong.
+- Setelah mendaftar kursus, pilih **Lanjut belajar**. Halaman ini membuka pelajaran terakhir yang masih tersedia dan belum selesai, lalu pelajaran pertama yang belum selesai sesuai urutan. Pilih **Tandai selesai** untuk mencatat progres. Perubahan susunan atau status materi dapat mengubah persentase.
+- **Simpan bookmark** menambahkan tautan ke [profil](http://127.0.0.1:8085/profile). Pilih **Lepas bookmark** di pelajaran untuk melepasnya. Jika akses terkunci, bookmark tetap tersimpan dan baru terlihat lagi setelah akses pulih.
+- Di [Kuis](http://127.0.0.1:8085/admin/quizzes), pilih satu pelajaran, beri judul, atur ambang lulus dan tambahkan soal beserta pilihan. Satu kuis per pelajaran. Sebelum terbit, tiap soal harus punya dua pilihan atau lebih dan tepat satu jawaban benar. Jika ada konflik perubahan, buka ulang formulir.
+- Siswa memilih **Mulai kuis**, menjawab semua soal lalu **Kirim jawaban**. Server menyimpan versi soal dan ambang saat mulai. Ambang bawaan 70%. Kelulusan ditentukan sebelum nilai dibulatkan ke dua desimal. Membuka kembali percobaan yang belum selesai menggunakan soal yang sama. Pilihan yang belum dikirim tidak disimpan saat halaman dimuat ulang.
+- Kuis bisa diulang tanpa batas. Hasilnya terpisah dari progres. [Riwayat kuis](http://127.0.0.1:8085/profile#riwayat-kuis) menampilkan waktu WIB, nilai dan kelulusan, termasuk setelah akses premium berakhir.
 
 ## Menerbitkan kursus dan menguji akses
 
@@ -10,7 +19,7 @@ Platform belajar servis HP berbasis Laravel. M2 menyediakan akun siswa, pengelol
 4. Pilih **Buka kursus**, salin alamat halaman dan buka di jendela privat sebagai siswa. Alamat lokal berbentuk `http://127.0.0.1:8085/courses/{slug}` dan berlaku di komputer ini saja. Masuk atau buat akun, lalu pilih **Daftar kursus**. Siswa bisa kembali lewat [Profil saya](http://127.0.0.1:8085/profile).
 5. Untuk premium, buat [paket bulanan](http://127.0.0.1:8085/admin/subscription-plans) aktif. Buka [langganan siswa](http://127.0.0.1:8085/admin/subscriptions), pilih **Aktifkan atau perpanjang** dan cari siswa. Setiap aktivasi baru menambah satu bulan kalender untuk seluruh kursus premium. Tidak ada penagihan otomatis. **Cabut akses** memerlukan alasan dan membatalkan semua sisa periode siswa. Pendaftaran tetap tersimpan.
 
-Jika memerlukan draf latihan lokal, setelah memastikan target database lokal jalankan `php artisan db:seed --class=LearningSeeder`. Seeder ini opsional. Draf berlabel Contoh perlu ditinjau teknisi sebelum terbit.
+Jika memerlukan draf latihan lokal, setelah memastikan target database lokal jalankan `php artisan db:seed --class=LearningSeeder`. Setelah migrasi M3, jalankan `php artisan db:seed --class=QuizSeeder` untuk melengkapi pelajaran contoh asli dengan kuis draf. Seeder tidak menimpa kuis yang sudah ada. Kedua seeder ini opsional. Draf berlabel Contoh perlu ditinjau teknisi sebelum terbit. DatabaseSeeder bawaan hanya membuat akun Siswa Contoh dengan sandi acak. Untuk mencoba login, gunakan akun sendiri atau buat akun siswa lewat pendaftaran.
 
 ## Menjalankan VBATVERSE di Windows
 
