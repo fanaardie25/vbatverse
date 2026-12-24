@@ -2,7 +2,7 @@
 
 ## M2 · Materi dan akses
 
-- [Rencana M2](superpowers/plans/2026-12-24-m2-learning.md) disetujui. Cabang m2-learning dimulai dari main e519f35. Remote origin kini terkonfigurasi. Tidak ada push oleh pelaksana M2.
+- [Rencana M2](superpowers/plans/2026-12-24-m2-learning.md) disetujui. Cabang m2-learning dimulai dari main e519f35. Remote origin kini terkonfigurasi. Setelah verifikasi, pengguna memilih push m2-learning dan pembukaan Pull Request ke main. Penggabungan menunggu keputusan terpisah.
 - PHP CLI dan Composer memakai PHP 8.5.14. Perintah php artisan migrate:status memverifikasi tiga migration M2 di vbatverse_testing dan vbatverse_local pada MySQL 3307. Semua sudah berjalan. Pada tahap pertama, pemotongan log di PowerShell menyembunyikan kode gagal dua tes Filament. Empat tabel materi sempat dibuat lokal sebelum kedua tes lulus. Tabel diperiksa kosong, formulir diperbaiki dan tes diulang. Langkah selanjutnya memeriksa kode keluar sebelum membaca cuplikan log. Tidak ada reset atau seeding lokal.
 - Panel menyediakan Kategori, Kursus, Bab, Pelajaran, Paket bulanan dan Langganan siswa. Pratinjau memakai teks ter-escape atau iframe tetap. Kursus terbit harus mempunyai bab dan pelajaran terbit. Lihat [panduan penerbitan](../README.md#menerbitkan-kursus-dan-menguji-akses).
 - Ringkasan publik, pendaftaran per siswa, halaman pelajaran dan profil tersedia. Server menghitung hak aktif pada setiap permintaan. Pendaftaran tetap ada setelah masa aktif habis. Semua sisa periode dibatalkan saat dicabut. Tautan YouTube bisa dibagikan di luar aplikasi. Pemutaran video unlisted asli dan izin semat harus diperiksa pengajar. Belum ada video asli untuk diuji.
