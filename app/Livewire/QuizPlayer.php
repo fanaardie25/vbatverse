@@ -20,6 +20,8 @@ class QuizPlayer extends Component
 
     public array $answers = [];
 
+    private bool $rewardGranted = false;
+
     private function quiz(): Quiz
     {
         $quiz = Quiz::findOrFail($this->quizId);
@@ -53,7 +55,8 @@ class QuizPlayer extends Component
         $this->quiz();
         $attempt = $this->attempt();
         abort_unless($attempt, 403);
-        app(SubmitQuiz::class)->handle(auth()->user(), $attempt, $this->answers);
+        $result = app(SubmitQuiz::class)->handle(auth()->user(), $attempt, $this->answers);
+        $this->rewardGranted = $result->rewardGranted;
         $this->answers = [];
     }
 
@@ -69,6 +72,7 @@ class QuizPlayer extends Component
         }
 
         return view('livewire.quiz-player', [
+            'rewardGranted' => $this->rewardGranted,
             'questions' => $questions,
             'title' => $attempt?->snapshot['title'] ?? $quiz->title,
             'threshold' => $attempt?->snapshot['pass_percent'] ?? $quiz->pass_percent,

@@ -11,6 +11,9 @@ class QuizAttempt extends Model
 {
     use HasFactory;
 
+    // Receipt for the current submission only, never persisted or loaded from the client.
+    public bool $rewardGranted = false;
+
     protected $fillable = ['user_id', 'quiz_id', 'snapshot', 'started_at', 'question_count'];
 
     public function user(): BelongsTo

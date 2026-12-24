@@ -43,6 +43,7 @@ class SubmitQuiz
                 'correct_count' => $correct, 'submitted_at' => now(),
                 'passed' => $correct * 100 >= count($questions) * $current->snapshot['pass_percent'],
             ])->save();
+            $current->rewardGranted = app(GrantReward::class)->quiz($actor, $current);
 
             return $current;
         });

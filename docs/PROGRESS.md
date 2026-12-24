@@ -1,5 +1,16 @@
 # Status proyek
 
+## M5 · Gamifikasi belajar
+
+- PR #3 digabungkan ke main di 7bf19be. Cabang m5-rewards dibuat dari commit tersebut. Pengguna meminta eksekusi langsung. [Rencana M5](superpowers/plans/2026-12-24-m5-rewards.md) menggunakan nilai awal dalam [aturan belajar](GAME_MECHANICS.md).
+- Penyelesaian pelajaran baru memberi 10 XP. Kelulusan kuis memberi 20 XP dan 2 koin. Transaksi yang sama mencatat hasil, hadiah, hari aktif di Jakarta dan lencana. Kunci unik per siswa, jenis dan sumber mencegah hadiah ganda. Tanpa pemberian surut atau perubahan saldo lama.
+- /rewards hanya untuk siswa aktif yang bersangkutan dan tetap tersedia setelah premium berakhir. /leaderboard menampilkan maksimal sepuluh alias siswa aktif ber-XP positif. Setiap 100 XP menaikkan level. Satu hari kosong penuh memutus rangkaian hari aktif.
+- PHP CLI dan Composer memakai PHP 8.5. Baseline 67 tes dan 664 asersi. Kegagalan awal RewardGrantTest, RewardSummaryTest dan RewardFlowTest direproduksi sebelum implementasi. php artisan test --no-ansi lulus 76 tes dan 743 asersi termasuk konkurensi dua koneksi MySQL, pembatalan transaksi dan privasi. php vendor/bin/pint --test, composer validate --strict, npm.cmd run build dan git diff --check lulus.
+- php artisan migrate --env=testing dijalankan pada vbatverse_testing. Setelah tes terkait lulus, php artisan migrate dijalankan pada vbatverse_local. php artisan migrate:status memverifikasi kedua target. Empat tabel ditambahkan tanpa reset. AchievementSeeder hanya mengisi dua definisi lencana.
+- Apache 8085 mengembalikan 200 pada /leaderboard, mengalihkan tamu dari /rewards ke login dan menolak /.env. Edge di 375 dan 1280 piksel berhasil menjalankan alur siswa dari pendaftaran kursus sampai 30 XP, 2 koin, dua lencana dan peringkat tanpa nama atau email. Tidak ada luapan horizontal atau galat JavaScript. Server sementara di 18086 memakai database pengujian. Data uji dibersihkan.
+- Tinjauan independen atas 7bf19be..e18a8dd menyatakan layak digabung tanpa temuan kritis atau penting. Dua catatan kecil ditunda. Tab lama yang mengirim ulang kelulusan sebelum M5 bisa menampilkan pesan hadiah sudah diterima meski saldo tidak berubah. Tes pembatalan transaksi sudah mencakup kegagalan lencana, namun belum secara khusus memicu kegagalan ActivityDay saat penyelesaian pelajaran. Mengikuti pola M2 sampai M4, integrasi melalui push cabang m5-rewards dan PR ke main tanpa penggabungan otomatis.
+- Berikutnya M6 untuk simulasi siswa. Draf Misi 01 tetap menunggu tinjauan teknisi. Peringatan OpenSpout dan verifikasi manual YouTube asli tetap berlaku sebelum rilis.
+
 ## M4 · Panel dan tinjauan teknis
 
 - PR #2 sudah digabungkan di GitHub. Pengguna telah menyinkronkan main ke 2e12b49. Cabang m4-admin dibuat dari commit itu. Setelah verifikasi, pengguna memilih push m4-admin dan pembukaan Pull Request ke main. Penggabungan menunggu keputusan terpisah. [Rencana M4](superpowers/plans/2026-12-24-m4-admin.md) disetujui. PHP CLI dan Composer memakai PHP 8.5.14, Laravel 12.78.0. Baseline 55 tes dengan 516 asersi.

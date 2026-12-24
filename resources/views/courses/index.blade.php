@@ -32,4 +32,5 @@
     </div>
     <x-pages :pages="$courses" />
     <a class="link" href="{{ auth()->check() ? route('profile') : route('login') }}">{{ auth()->check() ? 'Profil saya' : 'Masuk untuk belajar' }}</a>
+    <a class="link" href="{{ route('leaderboard') }}">Papan peringkat</a>
 @endsection

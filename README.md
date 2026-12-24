@@ -1,6 +1,13 @@
 # VBATVERSE
 
-Platform belajar servis HP berbasis Laravel. M4 menyediakan dashboard admin, penyusunan kasus diagnosis dan tinjauan teknis. Siswa menggunakan katalog, progres, bookmark dan kuis. Langganan bulanan diaktifkan secara manual.
+Platform belajar servis HP berbasis Laravel. Pengajar mengelola kursus dan meninjau kasus diagnosis di panel admin. Siswa menggunakan katalog, progres, bookmark dan kuis. Langganan bulanan diaktifkan secara manual.
+
+## Hadiah belajar
+
+- Masuk sebagai siswa dan buka [Hadiah saya](http://127.0.0.1:8085/rewards) dari profil. Halaman ini memuat XP, level, saldo koin, hari belajar beruntun, lencana dan riwayat pribadi. Riwayat tetap tersedia setelah langganan berakhir.
+- Selesaikan pelajaran baru untuk mendapat **10 XP**. Lulus kuis untuk mendapat **20 XP dan 2 koin**. Setiap pelajaran dan kuis hanya memberi hadiah sekali. Hasil sebelum M5 tidak otomatis memperoleh hadiah. Setiap 100 XP menaikkan level satu tingkat.
+- Lulus lagi pada percobaan baru bisa menjaga hari belajar beruntun. Hitungan mengikuti waktu Jakarta dan terputus setelah satu hari penuh tanpa aktivitas yang memenuhi syarat.
+- [Papan peringkat](http://127.0.0.1:8085/leaderboard) menampilkan hingga sepuluh siswa aktif dengan XP tertinggi. Cocokkan alias publik dengan alias di halaman hadiah pribadi. Peringkat kosong sampai ada siswa aktif yang mendapat XP.
 
 ## Dashboard dan tinjauan teknis
 
