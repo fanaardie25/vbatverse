@@ -30,6 +30,6 @@
             <p class="py-6">Belum ada kursus terbit untuk pilihan ini.</p>
         @endforelse
     </div>
-    <div class="my-4">{{ $courses->links() }}</div>
+    <x-pages :pages="$courses" />
     <a class="link" href="{{ auth()->check() ? route('profile') : route('login') }}">{{ auth()->check() ? 'Profil saya' : 'Masuk untuk belajar' }}</a>
 @endsection

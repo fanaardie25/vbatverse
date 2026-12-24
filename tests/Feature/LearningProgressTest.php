@@ -76,4 +76,26 @@ class LearningProgressTest extends TestCase
         $this->assertSame(0, $student->progress()->count());
         $this->assertSame(1, $student->bookmarks()->count());
     }
+
+    public function test_catalog_page_navigation_keeps_filter_and_uses_indonesian_labels(): void
+    {
+        Course::factory()->count(13)->create(['status' => 'published', 'access_type' => 'free']);
+        $this->get('/courses?access=free')->assertOk()->assertSee('Berikutnya')->assertSee('access=free&amp;page=2', false)->assertDontSee('Showing');
+        $this->get('/courses?access=free&page=2')->assertOk()->assertSee('Sebelumnya');
+    }
+
+    public function test_resume_uses_current_chapter_order_when_last_lesson_is_no_longer_visible(): void
+    {
+        [$student,$course,$first,$enrollment] = $this->classroom();
+        $secondChapter = $course->chapters()->create(['title' => 'Bab berikut', 'position' => 2, 'status' => 'published']);
+        $second = Lesson::factory()->for($secondChapter)->create(['status' => 'published', 'position' => 1]);
+        $third = Lesson::factory()->for($secondChapter)->create(['status' => 'published', 'position' => 2]);
+        $url = '/courses/'.$course->slug;
+        $this->actingAs($student)->get($url.'/lessons/'.$third->id)->assertOk();
+        $third->update(['status' => 'archived']);
+        $this->get($url.'/continue')->assertRedirect($url.'/lessons/'.$first->id);
+        $first->chapter->update(['position' => 3]);
+        $this->get($url.'/continue')->assertRedirect($url.'/lessons/'.$second->id);
+        $this->assertSame(2, app(TrackLearning::class)->summary($enrollment)['total']);
+    }
 }

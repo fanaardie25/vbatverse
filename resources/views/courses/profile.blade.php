@@ -28,5 +28,5 @@
     @empty
         <p class="text-sm">Belum ada kuis yang diselesaikan.</p>
     @endforelse
-    {{ $history->links() }}
+    <x-pages :pages="$history" />
 </section>
