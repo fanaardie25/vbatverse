@@ -40,12 +40,19 @@ class ConcurrentQuizTest extends TestCase
             $first->commit();
             $result = $service->handle($student, $attempt, $wrong);
             $this->assertSame(3, $result->correct_count);
+            $this->assertFalse($result->rewardGranted);
+            $this->assertSame(1, $second->table('reward_grants')->where('user_id', $student->id)->count());
+            $this->assertSame(20, (int) $second->table('reward_grants')->where('user_id', $student->id)->sum('xp'));
+            $this->assertSame(1, $second->table('user_achievements')->where('user_id', $student->id)->count());
             $this->assertSame(3, $second->table('quiz_answers')->where('quiz_attempt_id', $attempt->id)->count());
         } finally {
             DB::setDefaultConnection('mysql');
             DB::purge('contender');
             $first->rollBack(0);
             $first->transaction(function () use ($first, $student, $course, $lesson, $quiz, $enrollment, $attempt) {
+                foreach (['reward_grants', 'activity_days', 'user_achievements'] as $table) {
+                    $first->table($table)->where('user_id', $student->id)->delete();
+                }
                 $first->table('quiz_answers')->where('quiz_attempt_id', $attempt->id)->delete();
                 $first->table('quiz_attempts')->where('id', $attempt->id)->delete();
                 $first->table('questions')->where('quiz_id', $quiz->id)->delete();
