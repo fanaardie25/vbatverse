@@ -1,6 +1,6 @@
 # M0 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Menjalankan dan menguji starter VBATVERSE dengan PHP 8.5 khusus proyek di Windows.
 
@@ -33,11 +33,11 @@
 
 **Interfaces:** PowerShell `. ./scripts/use-php.ps1` mengaktifkan PHP 8.5.x pada sesi saja. Composer menggunakan php dari PATH.
 
-- [ ] Verifikasi kondisi awal dengan `php -r "exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 ? 0 : 1);"`. Harapkan gagal pada PHP 8.6.
-- [ ] Inisialisasi Git lokal jika belum ada. Periksa `git check-ignore .env.testing .tools/php85/php.exe` sebelum dan sesudah menambah aturan .env.* dengan pengecualian .env.example serta /.tools/.
-- [ ] Unduh arsip PHP 8.5 x64 resmi, cocokkan SHA256, ekstrak ke folder baru dan aktifkan ekstensi Laravel, pdo_mysql, pdo_sqlite, intl, zip serta CA TLS. Tambahkan pemilih sesi dan penanda versi.
-- [ ] Ulangi verifikasi, `composer --version`, `composer check-platform-reqs --lock` dan periksa bahwa sesi luar tetap menggunakan versi semula.
-- [ ] Periksa daftar file yang di-stage dan commit baseline tanpa rahasia.
+- [x] Verifikasi kondisi awal dengan `php -r "exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 ? 0 : 1);"`. Harapkan gagal pada PHP 8.6.
+- [x] Inisialisasi Git lokal jika belum ada. Periksa `git check-ignore .env.testing .tools/php85/php.exe` sebelum dan sesudah menambah aturan .env.* dengan pengecualian .env.example serta /.tools/.
+- [x] Unduh arsip PHP 8.5 x64 resmi, cocokkan SHA256, ekstrak ke folder baru dan aktifkan ekstensi Laravel, pdo_mysql, pdo_sqlite, intl, zip serta CA TLS. Tambahkan pemilih sesi dan penanda versi.
+- [x] Ulangi verifikasi, `composer --version`, `composer check-platform-reqs --lock` dan periksa bahwa sesi luar tetap menggunakan versi semula.
+- [x] Periksa daftar file yang di-stage dan commit baseline tanpa rahasia.
 
 ### Task 2: Dependency dan build
 
@@ -45,10 +45,10 @@
 
 **Interfaces:** `php artisan --version` menghasilkan Laravel 12, `npm.cmd run build` menghasilkan public/build/manifest.json.
 
-- [ ] Pastikan runtime proyek aktif. Uji `composer install --dry-run` lalu simulasi penambahan Filament ^5 dan Livewire ^4 sebelum mengubah lock. Batasi PHP proyek ke 8.5.x. Gunakan Alpine bawaan.
-- [ ] Kunci dependency hasil resolusi, instal dari lock dan jalankan `composer validate`, `composer check-platform-reqs`, `php artisan --version`. Verifikasi major dan runtime.
-- [ ] Buat lock npm untuk Vite 7 dan Tailwind 4.1+, jalankan `npm.cmd ci` dan `npm.cmd run build`. Pastikan manifest memuat resources/css/app.css dan resources/js/app.js.
-- [ ] Periksa risiko dependency dan commit hanya manifest, lock dan konfigurasi yang telah diverifikasi.
+- [x] Pastikan runtime proyek aktif. Uji `composer install --dry-run` lalu simulasi penambahan Filament ^5 dan Livewire ^4 sebelum mengubah lock. Batasi PHP proyek ke 8.5.x. Gunakan Alpine bawaan.
+- [x] Kunci dependency hasil resolusi, instal dari lock dan jalankan `composer validate`, `composer check-platform-reqs`, `php artisan --version`. Verifikasi major dan runtime.
+- [x] Buat lock npm untuk Vite 7 dan Tailwind 4.1+, jalankan `npm.cmd ci` dan `npm.cmd run build`. Pastikan manifest memuat resources/css/app.css dan resources/js/app.js.
+- [x] Periksa risiko dependency dan commit hanya manifest, lock dan konfigurasi yang telah diverifikasi.
 
 ### Task 3: Database dan regresi
 
@@ -56,8 +56,10 @@
 
 **Interfaces:** Server di 127.0.0.1 port 3307 menggunakan binary Laragon dan direktori data baru di .tools. Tes memakai akun dengan hak hanya di vbatverse_testing.
 
-- [ ] Tambahkan tes fitur dengan `$this->assertTrue(app()->environment('testing'))`, `$this->assertSame('mysql', DB::getDefaultConnection())`, `$this->assertSame('vbatverse_testing', DB::scalar('SELECT DATABASE()'))`. Jalankan `php artisan test --filter=EnvironmentTest` dan pastikan gagal dengan konfigurasi awal SQLite.
-- [ ] Inisialisasi hanya direktori baru dan buat pengguna acak untuk skema masing-masing. Batasi akses ke loopback. Simpan rahasia hanya di file lokal yang diabaikan Git. Start kedua harus menggunakan instance yang sama tanpa inisialisasi.
-- [ ] Siapkan konfigurasi lokal dan uji, kunci driver dan nama skema uji. Tolak target salah di TestCase sebelum trait migrasi berjalan. Periksa dengan nama skema keliru dalam uji tanpa penulisan.
-- [ ] Periksa SELECT DATABASE(), CURRENT_USER() dan hak akses pada kedua koneksi. Jalankan `php artisan migrate` dan `php artisan migrate --env=testing` hanya untuk target baru terverifikasi. Verifikasi migrate:status.
-- [ ] Jalankan `php artisan test`, `php vendor/bin/pint --test`, build ulang dan cek Git. Perbarui README, roadmap dan progres dengan hasil nyata. Commit berdasarkan path dan periksa tidak ada kredensial terlacak.
+- [x] Tambahkan tes fitur dengan `$this->assertTrue(app()->environment('testing'))`, `$this->assertSame('mysql', DB::getDefaultConnection())`, `$this->assertSame('vbatverse_testing', DB::scalar('SELECT DATABASE()'))`. Jalankan `php artisan test --filter=EnvironmentTest` dan pastikan gagal dengan konfigurasi awal SQLite.
+- [x] Inisialisasi hanya direktori baru dan buat pengguna acak untuk skema masing-masing. Batasi akses ke loopback. Simpan rahasia hanya di file lokal yang diabaikan Git. Start kedua harus menggunakan instance yang sama tanpa inisialisasi.
+- [x] Siapkan konfigurasi lokal dan uji, kunci driver dan nama skema uji. Tolak target salah di TestCase sebelum trait migrasi berjalan. Periksa dengan nama skema keliru dalam uji tanpa penulisan.
+- [x] Periksa SELECT DATABASE(), CURRENT_USER() dan hak akses pada kedua koneksi. Jalankan `php artisan migrate` dan `php artisan migrate --env=testing` hanya untuk target baru terverifikasi. Verifikasi migrate:status.
+- [x] Jalankan `php artisan test`, `php vendor/bin/pint --test`, build ulang dan cek Git. Perbarui README, roadmap dan progres dengan hasil nyata. Commit berdasarkan path dan periksa tidak ada kredensial terlacak.
+
+Catatan pelaksanaan M0 — Simulasi Filament 5 menemukan konflik keamanan OpenSpout. Instalasi panel ditunda sampai ada versi aman. Lihat [hasil verifikasi](../../PROGRESS.md).

@@ -1,27 +1,46 @@
 # VBATVERSE
 
-Platform belajar servis HP berbasis Laravel dengan kursus, kuis, progres, gamifikasi dan simulasi diagnosis berbasis pilihan.
+Platform belajar servis HP berbasis Laravel dengan kursus, kuis, progres dan simulasi diagnosis berbasis pilihan. Fondasi M0 berjalan di Windows. Fitur siswa dan panel admin belum dibuat.
 
-**Status 24 Desember 2026** · Starter Laravel 12 dan draf rancangan. Belum ada fitur MVP yang diimplementasikan. Tahap berikutnya menunggu persetujuan rancangan.
+## Menjalankan proyek yang sudah disiapkan
 
-## Mulai di sini
+Buka PowerShell di akar proyek. Aktifkan PHP proyek pada setiap terminal baru. Langkah berikut memakai hasil build Vite terakhir.
 
-1. Baca [hasil audit lingkungan](docs/PROGRESS.md) dan [keputusan pengguna](docs/DECISIONS.md).
-2. Tinjau [rancangan teknis MVP](docs/superpowers/specs/2026-12-24-vbatverse-mvp-design.md) dan [milestone](docs/ROADMAP.md).
-3. Ikuti [panduan repositori](AGENTS.md) untuk sesi pengembangan berikutnya. Prioritaskan LMS dan panel admin.
+```powershell
+. .\scripts\use-php.ps1
+.\scripts\start-mysql.ps1
+php artisan serve --host=127.0.0.1
+```
 
-## Lingkungan yang diusulkan
+Buka [halaman awal](http://127.0.0.1:8000). Untuk pengembangan aset, jalankan `npm.cmd run dev` di terminal kedua. Tutup server pengembangan dengan Ctrl+C. Server MySQL terpisah tetap aktif. Untuk menghentikannya secara normal, dari akar proyek gunakan perintah ini setelah memastikan server milik proyek berjalan di 3307.
 
-Windows, PHP 8.5.x khusus proyek, Composer 2, MySQL 8.4, Node.js yang sesuai Vite 7 dan npm. Starter belum memiliki vendor, node_modules atau .env pada audit awal. Versi PHP aktif dan PHP Laragon memiliki kendala berbeda. Periksa [audit](docs/PROGRESS.md) sebelum instalasi.
+```powershell
+& 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqladmin.exe' "--defaults-file=$PWD\.tools\mysql-admin.ini" shutdown
+```
 
-Jangan langsung menjalankan composer setup karena skripnya memanggil migrasi paksa. Pada M0, verifikasi PHP yang dipakai Composer dan Artisan, pisahkan database pengembangan dan pengujian, lalu uji dependency, aset dan tes awal. Gunakan proses server dan Vite terpisah di Windows. Petunjuk instalasi teruji akan ditambahkan setelah M0.
+## Instalasi pada mesin Windows baru
 
-## Peta dokumentasi
+1. Siapkan Composer 2, Node.js dan npm, serta MySQL 8.4. Skrip memakai binary Laragon di C:\laragon\bin\mysql\mysql-8.4.3-winx64. Bila berbeda, berikan parameter -MySqlHome pada kedua skrip MySQL.
+2. Unduh [PHP 8.5 NTS x64 resmi](https://www.php.net/downloads.php?os=windows&version=8.5), cocokkan SHA256 lalu ekstrak ke .tools/php85. Salin php.ini-development menjadi php.ini. Atur extension_dir ke direktori ext PHP tersebut. Aktifkan curl, fileinfo, gd, intl, mbstring, mysqli, openssl, pdo_mysql, pdo_sqlite, sodium, sqlite3, zip dan exif. Konfigurasikan curl.cainfo dan openssl.cafile dengan berkas CA tepercaya.
+3. Jalankan `. .\scripts\use-php.ps1`, cek `php -v` dan `composer --version` menggunakan 8.5. Jalankan `composer install`, `composer check-platform-reqs`, `npm.cmd ci` dan `npm.cmd run build`.
+4. Hanya untuk instalasi kosong, jalankan `.\scripts\setup-mysql.ps1` sekali. Skrip membuat dua akun dengan sandi acak, .env, .env.testing, data di .tools/mysql dan konfigurasi admin lokal di .tools/mysql-admin.ini. Jangan mengunggah berkas ini atau menyimpan data produksi di sini. Jangan menjalankan ulang setup pada proyek yang sudah memiliki data.
+5. Periksa koneksi lewat `php artisan db:show` dan `php artisan db:show --env=testing`. Pastikan keduanya memakai 127.0.0.1 port 3307 dengan vbatverse_local dan vbatverse_testing secara berurutan. Hanya setelah verifikasi, jalankan `php artisan migrate` dan `php artisan migrate --env=testing`. Hindari composer setup yang memanggil migrasi paksa dan composer dev yang menjalankan Pail di Windows.
 
-- [Tujuan dan pengguna](docs/PROJECT_OVERVIEW.md)
-- [Arsitektur monolit](docs/ARCHITECTURE.md)
-- [Relasi database](docs/DATABASE.md)
-- [Aturan permainan](docs/GAME_MECHANICS.md)
-- [Contoh Misi 01 yang menunggu pemeriksaan teknisi](misi-pertama.md)
+## Verifikasi
+
+```powershell
+. .\scripts\use-php.ps1
+.\scripts\start-mysql.ps1
+php artisan test
+php vendor/bin/pint --test
+npm.cmd run build
+```
+
+## Dokumentasi
+
+- [Panduan kontributor](AGENTS.md), [status](docs/PROGRESS.md) dan [keputusan](docs/DECISIONS.md)
+- [Rancangan](docs/superpowers/specs/2026-12-24-vbatverse-mvp-design.md), [rencana M0](docs/superpowers/plans/2026-12-24-m0-environment.md) dan [milestone](docs/ROADMAP.md)
+- [Tujuan](docs/PROJECT_OVERVIEW.md), [arsitektur](docs/ARCHITECTURE.md) dan [database](docs/DATABASE.md)
+- [Aturan permainan](docs/GAME_MECHANICS.md), [Misi 01](misi-pertama.md) dan [templat materi](docs/COURSE_TEMPLATE.md)
 
 Laravel menggunakan [lisensi MIT](https://opensource.org/licenses/MIT).

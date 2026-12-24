@@ -1,6 +1,6 @@
 # Milestone VBATVERSE
 
-Seluruh milestone masih menunggu persetujuan rancangan. Kerjakan satu per satu. Setiap fitur memerlukan validasi server, otorisasi, data nyata, tes lulus dan pembaruan dokumentasi.
+Rancangan disetujui. Fondasi M0 teruji. Filament menunggu versi dependency yang aman sebelum panel M1. Kerjakan satu per satu. Setiap fitur memerlukan validasi server, otorisasi, data nyata, tes lulus dan pembaruan dokumentasi.
 
 | Tahap | Kriteria penerimaan |
 | --- | --- |

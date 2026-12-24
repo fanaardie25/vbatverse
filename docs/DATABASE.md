@@ -1,6 +1,6 @@
 # Rancangan database MySQL
 
-Status usulan. Starter memiliki migration users, password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches dan failed_jobs. Belum ada pemeriksaan isi database atau migrasi yang dijalankan dalam audit ini.
+Status usulan. Starter memiliki migration users, password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches dan failed_jobs. Ketiga migration bawaan sudah dijalankan di vbatverse_local dan vbatverse_testing pada M0. Tabel fitur di bawah masih usulan.
 
 ## Relasi dan batas data
 

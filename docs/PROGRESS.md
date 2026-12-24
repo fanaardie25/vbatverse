@@ -1,8 +1,19 @@
 # Status proyek
 
+## 24 Desember 2026 · Fondasi M0
+
+Rancangan dan [rencana M0](superpowers/plans/2026-12-24-m0-environment.md) disetujui. Git lokal memakai cabang m0-environment dari starter. Tidak ada push. Baca [README](../README.md) untuk menjalankan proyek dan [templat](COURSE_TEMPLATE.md) untuk menyiapkan materi secara opsional.
+
+- PHP 8.5.14 NTS x64 portabel diverifikasi dengan SHA256 resmi. php -v, composer --version dan php artisan about menggunakan versi ini setelah aktivasi sesi. PHP global 8.6.1 dan Laragon 8.3.37 tidak diganti.
+- Composer validate, check-platform-reqs dan audit --locked berhasil. Laravel 12.78.0 serta Livewire 4.4.13 terpasang. npm.cmd ci, audit dan run build berhasil dengan Vite 7.3.8 dan Tailwind 4.3.5. Manifest CSS dan JS terverifikasi.
+- MySQL 8.4.3 khusus proyek aktif pada loopback 3307. Kedua akun hanya dapat menggunakan skema masing-masing. SELECT DATABASE(), CURRENT_USER(), direktori aktual, status kosong, SHOW GRANTS dan penolakan akses silang diverifikasi sebelum tiga migration bawaan pada tiap skema. migrate:status menampilkan Ran untuk semuanya. Pemanggilan ulang start-mysql.ps1 mengenali proses yang sama.
+- TDD menunjukkan dua kegagalan awal pada SQLite dan pengaman yang belum tersedia. Setelah memakai MySQL terisolasi, php artisan test lulus 4 tes dengan 8 asersi. php vendor/bin/pint --test lulus setelah perbaikan format. Pemeriksaan Vite isFileServingAllowed semula mengizinkan direktori internal. Sekarang menolak .tools, .superpowers dan .env.testing sambil mengizinkan resources/js/app.js.
+- Filament belum terpasang. Simulasi Composer dengan Filament 5 gagal karena filament/actions 5.12.7 membutuhkan OpenSpout ^4.23. Seluruh versi tersebut terdampak [PKSA-fzw3-cjhk-3239](https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg). Pemeriksaan keamanan tetap aktif.
+- Berikutnya susun rencana M1. Periksa ulang kompatibilitas Filament 5 sebelum panel admin. Akun, pengiriman email, materi kursus, pemutaran video dan simulator belum diimplementasikan atau diuji.
+
 ## 24 Desember 2026 · Audit awal dan brainstorming
 
-**Menunggu persetujuan rancangan.** Belum masuk writing-plans, instalasi, implementasi atau TDD. Belum ada fitur MVP yang dinyatakan selesai.
+Catatan historis sebelum persetujuan. Belum masuk writing-plans, instalasi, implementasi atau TDD. Belum ada fitur MVP yang dinyatakan selesai.
 
 Folder aktif D:\project\vbatverse-starter\vbatverse adalah starter Laravel. Lokasi D:\Projects\vbatverse yang disebut dalam brief tidak ditemukan. Drive D memiliki sekitar 228 GiB bebas saat diperiksa. Git terpasang tetapi git status melaporkan folder ini bukan repositori. Tidak ada riwayat atau commit yang dapat diperiksa. Folder belum dipindahkan atau diinisialisasi.
 
@@ -25,10 +36,6 @@ composer prohibits php 8.3.37 --locked mengidentifikasi symfony/clock, css-selec
 - .env, vendor, node_modules dan package-lock.json belum tersedia. Livewire dan Filament belum tercantum. Alpine akan mengikuti Livewire. .env.example memakai SQLite dan mail log. .gitignore belum mencakup .env.testing.
 - composer setup berisi migrate --force. composer dev menjalankan Pail yang memerlukan PCNTL. Gunakan setup terkontrol dan jalankan proses secara terpisah pada Windows.
 - Tes aplikasi, build, koneksi MySQL dan pemutaran video belum dijalankan. Audit memeriksa berkas, versi, modul dan batas dependency. Tidak ada perubahan aplikasi atau database.
-
-## Langkah berikut
-
-Tinjau [rancangan](superpowers/specs/2026-12-24-vbatverse-mvp-design.md) dan [keputusan](DECISIONS.md). Setelah disetujui, susun rencana M0 dengan Superpowers writing-plans. Jangan melanjutkan implementasi seluruh MVP sekaligus.
 
 ## Acuan teknis
 
