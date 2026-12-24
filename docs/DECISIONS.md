@@ -1,0 +1,18 @@
+# Catatan keputusan
+
+## Ditetapkan pengguna · 24 Desember 2026
+
+- Laravel 12, monolit MySQL, Blade, Livewire, Alpine, Tailwind, Vite dan Filament. Pengembangan Rp0 di Windows RAM 8 GB. Tidak menggunakan API AI berbayar.
+- Selesaikan LMS dan panel admin terlebih dahulu agar pengajar dapat mengisi materi. Simulator siswa menyusul.
+- Kursus terbagi gratis dan premium. Satu langganan bulanan aktif membuka semua kursus premium. Admin mengaktifkan manual.
+- Video melalui tautan YouTube unlisted. Risiko tautan dapat dibagikan diterima. Tidak ada penyimpanan video lokal untuk MVP.
+- Rancangan memerlukan persetujuan sebelum writing-plans dan implementasi bertahap dengan TDD.
+
+## Usulan teknis untuk ditinjau
+
+- Pertahankan lokasi folder aktif. Gunakan PHP 8.5 khusus proyek untuk memenuhi composer.lock dan rentang Laravel 12. Rencanakan evaluasi upgrade sebelum dukungan keamanan berakhir.
+- Pengajar memakai akun admin. Katalog publik, isi memerlukan pendaftaran. Kedaluwarsa menutup akses premium dan mempertahankan riwayat.
+- Aktivasi satu bulan kalender. Waktu simpan UTC, kalender pengguna Asia/Jakarta. Satu kuis pilihan tunggal per pelajaran, nilai lulus awal 70%, pengulangan tanpa batas. Progres kursus berdasarkan penyelesaian pelajaran.
+- Nilai hadiah, level, streak, lencana dan peringkat di [aturan permainan](GAME_MECHANICS.md) masih usulan. Hadiah tidak dibagikan surut otomatis.
+
+Dokumen utama berisi [perbandingan pendekatan dan kriteria selesai](superpowers/specs/2026-12-24-vbatverse-mvp-design.md). Catat persetujuan atau revisi berikut tanggalnya sebelum berpindah tahap.

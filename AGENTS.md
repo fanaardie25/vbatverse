@@ -1,0 +1,9 @@
+# Panduan kerja VBATVERSE
+
+- Baca [status](docs/PROGRESS.md), [keputusan](docs/DECISIONS.md), [rancangan](docs/superpowers/specs/2026-12-24-vbatverse-mvp-design.md) dan [roadmap](docs/ROADMAP.md) sebelum melanjutkan. Periksa kondisi aktual folder dan Git. Draf memerlukan persetujuan eksplisit sebelum implementasi.
+- Ikuti Superpowers. Untuk lingkup baru gunakan brainstorming. Setelah rancangan disetujui gunakan writing-plans per milestone, lalu test-driven-development untuk perilaku dan verification-before-completion sebelum menyatakan selesai.
+- Komunikasi, dokumentasi dan UI dalam bahasa Indonesia. Penamaan kode dalam bahasa Inggris. Pertahankan monolit Laravel 12 dan MySQL. Prioritas pengguna adalah LMS dan panel admin lengkap dahulu.
+- Gunakan migration, factory, seeder contoh berlabel, validasi server, Policies dan transaksi. Lindungi semua akses langsung. Skor, XP, koin dan bukti simulasi dihitung server. Gunakan kunci unik untuk hadiah satu kali.
+- Jangan membuat fitur semu, statistik rekaan, integrasi berbayar, atau fitur roadmap masa depan. Jaga draf misi pengguna. Materi contoh harus ditinjau teknisi sebelum terbit.
+- Jangan commit .env, .env.testing, kredensial atau data pengguna. Periksa file yang akan di-stage. Jangan hapus database atau data yang sudah ada tanpa persetujuan. Hindari composer setup karena memanggil migrate --force. Pastikan tes hanya menggunakan basis data terisolasi dan verifikasi target aktual sebelum migrasi.
+- Pada Windows, verifikasi versi PHP yang dipakai Composer dan Artisan. Saat dependensi tersedia, jalankan tes relevan, php artisan test pada konfigurasi aman, vendor/bin/pint --test dan npm.cmd run build untuk perubahan aset. Catat perintah, hasil, keterbatasan dan langkah berikut di docs/PROGRESS.md. Perbarui dokumentasi terkait pada setiap perubahan penting.
