@@ -1,5 +1,11 @@
 # Status proyek
 
+## Persiapan M3 · LMS
+
+- PR #1 M2 sudah digabung di GitHub. main lokal disinkronkan secara fast-forward ke 64aca35. Cabang m3-lms dibuat dari titik itu.
+- Sesuai permintaan pengguna, ProjectDatabase::verify memeriksa vbatverse_local pada port 3307 sebelum menjalankan db:seed --class=LearningSeeder dan db:seed --class=DatabaseSeeder melalui Artisan. Jumlah kategori, kursus, bab dan pelajaran berubah dari nol menjadi satu masing-masing. Kursus, bab dan pelajaran masih draf. Satu akun Siswa Contoh dibuat dengan sandi acak. Tidak ada reset atau publikasi.
+- PHP CLI dan Composer memakai 8.5.14, Laravel 12.78.0. php artisan migrate:status --env=testing menunjukkan seluruh migrasi M2 sudah berjalan. php artisan test lulus 42 tes dengan 392 asersi. [Rencana M3](superpowers/plans/2026-12-24-m3-lms.md) disetujui. URL draf lokal mengembalikan 404 untuk tamu.
+
 ## M2 · Materi dan akses
 
 - [Rencana M2](superpowers/plans/2026-12-24-m2-learning.md) disetujui. Cabang m2-learning dimulai dari main e519f35. Remote origin kini terkonfigurasi. Setelah verifikasi, pengguna memilih push m2-learning dan pembukaan Pull Request ke main. Penggabungan menunggu keputusan terpisah.

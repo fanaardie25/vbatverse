@@ -28,3 +28,7 @@ Pengguna menyetujui implementasi langsung, satu tinjauan akhir, Apache khusus pr
 ## Persetujuan M2 · 24 Desember 2026
 
 Pengguna menyetujui [rencana M2](superpowers/plans/2026-12-24-m2-learning.md), enam resource Filament dan pengujian siswa per tautan dengan satu tinjauan akhir. Pendaftaran kursus dimajukan dari M3. Satu langganan aktif membuka seluruh kursus premium setelah pendaftaran masing-masing. Periode dihitung menurut kalender Jakarta dan disimpan dalam UTC. Tanggal akhir tidak termasuk masa aktif. Pencabutan mengakhiri seluruh sisa periode. Video memakai ID YouTube dari tautan unlisted yang diperiksa pengajar. Katalog, progres, bookmark dan kuis tetap di M3.
+
+## Persetujuan M3 · 24 Desember 2026
+
+Pengguna meminta pengisian data contoh lokal dan menyetujui [rencana M3](superpowers/plans/2026-12-24-m3-lms.md) dengan eksekusi langsung dan satu tinjauan akhir. Cakupan meliputi katalog, progres, bookmark, kuis Filament, seeder kuis draf, penilaian dan riwayat siswa.
