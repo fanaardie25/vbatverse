@@ -9,3 +9,17 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer components {
+    .account-form {
+        @apply my-6 flex flex-col gap-5;
+    }
+
+    .primary {
+        @apply min-h-12 cursor-pointer rounded-lg bg-teal-800 px-4 py-3 font-semibold text-white hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800;
+    }
+
+    .link {
+        @apply inline-flex min-h-11 w-fit cursor-pointer items-center text-sm font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950;
+    }
+}

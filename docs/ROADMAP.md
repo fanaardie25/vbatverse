@@ -1,6 +1,6 @@
 # Milestone VBATVERSE
 
-Rancangan disetujui. Fondasi M0 teruji. Paket Filament sudah terpasang untuk pengembangan lokal. Panel masuk M1. Perbaikan OpenSpout wajib diperiksa sebelum rilis. Kerjakan satu per satu. Setiap fitur memerlukan validasi server, otorisasi, data nyata, tes lulus dan pembaruan dokumentasi.
+Rancangan disetujui. M0 dan M1 teruji lokal. Tahap berikutnya M2. Perbaikan OpenSpout wajib diperiksa sebelum rilis. Kerjakan satu per satu. Setiap fitur memerlukan validasi server, otorisasi, data nyata, tes lulus dan pembaruan dokumentasi.
 
 | Tahap | Kriteria penerimaan |
 | --- | --- |

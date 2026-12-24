@@ -20,3 +20,7 @@ Dokumen utama berisi [perbandingan pendekatan dan kriteria selesai](superpowers/
 ## Persetujuan M0 · 24 Desember 2026
 
 Pemilik menyetujui rancangan dan rencana M0, PHP 8.5 khusus proyek dan pengerjaan langsung dengan satu tinjauan akhir. PHP 8.5.14 NTS x64 tersedia di .tools/php85 untuk sesi PowerShell proyek. PHP global dan Laragon dipertahankan.
+
+## Persetujuan M1 · 24 Desember 2026
+
+Pengguna menyetujui implementasi langsung, satu tinjauan akhir, Apache khusus proyek 127.0.0.1:8085, MySQL 3307, akun siswa dan Filament Pengguna. Admin dibuat lewat terminal lokal. Tidak ada sandi admin di repository. Gunakan Mailpit untuk email pengembangan. Konfigurasi Apache utama di port 80 tetap utuh.

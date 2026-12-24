@@ -1,6 +1,6 @@
 # Rancangan database MySQL
 
-Status usulan. Starter memiliki migration users, password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches dan failed_jobs. Ketiga migration bawaan sudah dijalankan di vbatverse_local dan vbatverse_testing pada M0. Tabel fitur di bawah masih usulan.
+Status usulan. Starter memiliki migration users, password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches dan failed_jobs. Ketiga migration bawaan sudah dijalankan di vbatverse_local dan vbatverse_testing pada M0. Migrasi M1 menambahkan role dan is_active dengan indeks gabungan di users. Tabel fitur lain masih usulan.
 
 ## Relasi dan batas data
 
@@ -8,7 +8,7 @@ Gunakan primary key id, foreign key eksplisit, InnoDB, utf8mb4 dan timestamp UTC
 
 | Tabel | Kolom dan aturan |
 | --- | --- |
-| users | Pertahankan email unik. Tambahkan role dengan default student dan is_active. Peran tidak diterima dari formulir daftar. |
+| users | Pertahankan email unik. role bertipe enum student atau admin, nilai awal student. is_active boolean dengan nilai awal true. Peran tidak diterima dari formulir daftar. |
 | subscription_plans | code unik, name, price_idr bilangan bulat nonnegatif, is_active. Satu paket bulanan saat MVP. |
 | subscriptions | user_id, subscription_plan_id, starts_at, ends_at, activated_by, operation_id unik, revoked_at, revoked_by, reason. Indeks user_id dan batas waktu. |
 | categories | name, slug unik. Tolak penghapusan jika masih terpakai. |

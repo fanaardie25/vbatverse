@@ -1,18 +1,24 @@
 # VBATVERSE
 
-Platform belajar servis HP berbasis Laravel dengan kursus, kuis, progres dan simulasi diagnosis berbasis pilihan. Fondasi M0 berjalan di Windows. Fitur siswa dan panel admin belum dibuat.
+Platform belajar servis HP berbasis Laravel. M1 menyediakan akun siswa dan panel pengelolaan pengguna. Tampilan akun masih berupa draf fungsional. Kursus dan langganan masuk M2.
 
-## Menjalankan proyek yang sudah disiapkan
+## Menjalankan VBATVERSE di Windows
 
-Buka PowerShell di akar proyek. Aktifkan PHP proyek pada setiap terminal baru. Langkah berikut memakai hasil build Vite terakhir.
+Untuk instalasi lokal yang sudah disiapkan, mulai Apache dan Mailpit melalui Laragon jika belum aktif. Apache utama Laragon memakai PHP 8.3. VBATVERSE menggunakan proses Apache terpisah di loopback dan PHP 8.5 FastCGI. Jalankan perintah berikut di PowerShell dari direktori proyek setelah komputer dinyalakan kembali.
 
 ```powershell
 . .\scripts\use-php.ps1
 .\scripts\start-mysql.ps1
-php artisan serve --host=127.0.0.1
+.\scripts\start-apache.ps1
 ```
 
-Buka [halaman awal](http://127.0.0.1:8000). Untuk pengembangan aset, jalankan `npm.cmd run dev` di terminal kedua. Tutup server pengembangan dengan Ctrl+C. Server MySQL terpisah tetap aktif. Untuk menghentikannya secara normal, dari akar proyek gunakan perintah ini setelah memastikan server milik proyek berjalan di 3307.
+- [Masuk](http://127.0.0.1:8085/login), [daftar siswa](http://127.0.0.1:8085/register), [profil](http://127.0.0.1:8085/profile) dan [lupa kata sandi](http://127.0.0.1:8085/forgot-password).
+- [Panel admin](http://127.0.0.1:8085/admin/login) dan [pengguna](http://127.0.0.1:8085/admin/users). Hanya admin aktif. Untuk admin pertama di instalasi baru, jalankan `php artisan vbatverse:admin` setelah aktivasi PHP. Isi sandi 12 sampai 72 karakter secara interaktif. Tidak ada password bawaan.
+- [Mailpit lokal](http://127.0.0.1:8025) menangkap email reset melalui port 1025. Jangan gunakan data pribadi karena kotak surat pengembangan dapat dibaca oleh pengguna yang memiliki akses ke Mailpit.
+- Apache memakai port 8085 dan folder public. Skrip memakai lokasi binary Apache Laragon 2.4.71 saat instalasi awal. Berikan -ApacheHome dan -Laragon bila lokasinya berbeda. Untuk menghentikan instance khusus proyek, jalankan `& 'C:\laragon\bin\apache\httpd-2.4.71-261112-Win64-VS18\bin\httpd.exe' -f "$PWD\.tools\apache.conf" -k shutdown` hanya untuk konfigurasi proyek.
+- Aset Filament dipublikasikan lewat Composer. Jalankan `npm.cmd run build` setelah mengubah CSS atau Blade, atau jalankan `npm.cmd run dev` di terminal kedua selama mengembangkan antarmuka.
+
+Untuk menghentikan MySQL proyek secara normal, dari akar proyek gunakan perintah ini setelah memastikan server milik proyek berjalan di 3307.
 
 ```powershell
 & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqladmin.exe' "--defaults-file=$PWD\.tools\mysql-admin.ini" shutdown
@@ -20,7 +26,7 @@ Buka [halaman awal](http://127.0.0.1:8000). Untuk pengembangan aset, jalankan `n
 
 ## Instalasi pada mesin Windows baru
 
-1. Siapkan Composer 2, Node.js dan npm, serta MySQL 8.4. Skrip memakai binary Laragon di C:\laragon\bin\mysql\mysql-8.4.3-winx64. Bila berbeda, berikan parameter -MySqlHome pada kedua skrip MySQL.
+1. Siapkan Composer 2, Node.js ^20.19.0 atau >=22.12.0 dan npm, serta MySQL 8.4. Skrip memakai binary Laragon di C:\laragon\bin\mysql\mysql-8.4.3-winx64. Bila berbeda, berikan parameter -MySqlHome pada kedua skrip MySQL.
 2. Unduh [PHP 8.5 NTS x64 resmi](https://www.php.net/downloads.php?os=windows&version=8.5), cocokkan SHA256 lalu ekstrak ke .tools/php85. Salin php.ini-development menjadi php.ini. Atur extension_dir ke direktori ext PHP tersebut. Aktifkan curl, fileinfo, gd, intl, mbstring, mysqli, openssl, pdo_mysql, pdo_sqlite, sodium, sqlite3, zip dan exif. Konfigurasikan curl.cainfo dan openssl.cafile dengan berkas CA tepercaya.
 3. Jalankan `. .\scripts\use-php.ps1`, cek `php -v` dan `composer --version` menggunakan 8.5. Jalankan `composer install`, `composer check-platform-reqs`, `npm.cmd ci` dan `npm.cmd run build`.
 4. Hanya untuk instalasi kosong, jalankan `.\scripts\setup-mysql.ps1` sekali. Skrip membuat dua akun dengan sandi acak, .env, .env.testing, data di .tools/mysql dan konfigurasi admin lokal di .tools/mysql-admin.ini. Jangan mengunggah berkas ini atau menyimpan data produksi di sini. Jangan menjalankan ulang setup pada proyek yang sudah memiliki data.

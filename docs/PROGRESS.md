@@ -1,5 +1,15 @@
 # Status proyek
 
+## 24 Desember 2026 · M1 akun dan pengelolaan pengguna
+
+- [Rencana M1](superpowers/plans/2026-12-24-m1-accounts.md) disetujui. Cabang m1-accounts menyertakan lock Filament dari tahap sebelumnya. Tidak ada push.
+- Apache Laragon di 80 tetap memakai PHP 8.3. Instance VBATVERSE di http://127.0.0.1:8085 memakai mod_fcgid dan PHP 8.5.14 dari .tools/php85. Hanya public disajikan, debug lokal dimatikan. MySQL proyek tetap pada 3307. URL dan SMTP Mailpit 1025 ditetapkan di .env lokal serta contoh tanpa rahasia.
+- migrate:status memverifikasi kedua target. Migration add_role_and_is_active_to_users_table pertama kali dijalankan pada vbatverse_testing lalu vbatverse_local setelah tes hak akses lulus. Tidak ada reset atau penghapusan data lama. Akun awal dibuat melalui terminal pengguna tanpa merekam kredensial.
+- Filament UserResource mengelola daftar, pencarian, filter, penambahan dan perubahan akun. Penonaktifan menggantikan penghapusan. Policy, canAccessPanel, validasi, pembacaan ulang izin dan penguncian admin aktif melindungi perubahan. Uji formulir lama setelah izin dicabut lulus. Uji beban konkurensi belum dilakukan.
+- Pendaftaran selalu siswa. Login/logout, profil, konfirmasi kata sandi, pembatasan percobaan, pemutusan sesi dan reset sekali pakai tersedia. Email pengujian diterima Mailpit dengan URL lokal dan transaksi akun tes dibatalkan. SMTP produksi belum dikonfigurasi.
+- TDD dimulai dengan 3 kegagalan akses, 4 panel dan 5 akun, lalu masing-masing lulus. Verifikasi akhir menggunakan php artisan test, php vendor/bin/pint --test, composer validate --strict, npm.cmd run build dan HTTP. Login, daftar, lupa kata sandi, panel masuk diuji di Edge headless pada 375 dan 1280 piksel. Tidak ada luapan horizontal, kesalahan JavaScript atau aset hilang. /.env dan /.tools/mysql-admin.ini mendapat HTTP 403.
+- Peringatan OpenSpout tetap berlaku. Tidak ada impor XLSX atau ODS. Tahap berikutnya M2, materi dan langganan, setelah rencana disetujui.
+
 ## 24 Desember 2026 · Instalasi paket Filament untuk pengembangan lokal
 
 - PHP 8.5.14 dan Composer 2.11.4 tetap digunakan. Filament 5.12.7 terpasang bersama Livewire 4.4.13 pada Laravel 12.78.0. Artisan mengenali perintah kedua paket. Panel /admin dan akses pengguna belum dikonfigurasi.
