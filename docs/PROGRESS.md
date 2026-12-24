@@ -2,7 +2,7 @@
 
 ## M4 · Panel dan tinjauan teknis
 
-- PR #2 sudah digabungkan di GitHub. Pengguna telah menyinkronkan main ke 2e12b49. Cabang m4-admin dibuat dari commit itu. [Rencana M4](superpowers/plans/2026-12-24-m4-admin.md) disetujui. PHP CLI dan Composer memakai PHP 8.5.14, Laravel 12.78.0. Baseline 55 tes dengan 516 asersi.
+- PR #2 sudah digabungkan di GitHub. Pengguna telah menyinkronkan main ke 2e12b49. Cabang m4-admin dibuat dari commit itu. Setelah verifikasi, pengguna memilih push m4-admin dan pembukaan Pull Request ke main. Penggabungan menunggu keputusan terpisah. [Rencana M4](superpowers/plans/2026-12-24-m4-admin.md) disetujui. PHP CLI dan Composer memakai PHP 8.5.14, Laravel 12.78.0. Baseline 55 tes dengan 516 asersi.
 - Dashboard /admin menampilkan jumlah siswa aktif, kursus terbit, pendaftaran tersimpan dan siswa aktif unik yang sedang berlangganan. Periode tumpang tindih pada data uji tidak menggandakan jumlah. Widget menolak siswa maupun admin yang haknya sudah dicabut.
 - /admin/simulation-cases menyimpan draf dan pilihan kasus. Draf Misi 01 dari SimulationCaseSeeder telah dimasukkan secara eksplisit lewat db:seed --class=SimulationCaseSeeder setelah verifikasi vbatverse_local. Enam pilihan, tanpa persetujuan otomatis. Hanya uji kabel tunggal menghasilkan cable_only. File misi-pertama.md tetap utuh. Tidak ada rute bermain publik.
 - Tindakan Tinjau mencatat identitas admin dan waktu server setelah konfirmasi teknisi. Materi lama tidak otomatis disetujui. Perubahan isi membatalkan tanda persetujuan. Revisi dan otorisasi diperiksa lagi saat menyimpan. Kasus tetap draf. Publikasi manual pelajaran dan kuis tetap seperti sebelumnya.
