@@ -49,4 +49,9 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->is_active && $this->role === 'student' && $this->subscriptions()->active()->exists();
     }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
+    }
 }

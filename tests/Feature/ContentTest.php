@@ -75,4 +75,19 @@ class ContentTest extends TestCase
         Livewire::test(ManageLessons::class)->callAction('create', $data + ['body' => 'Contoh'])->assertHasNoActionErrors();
         $this->assertSame('Contoh', Lesson::whereChapterId($chapter->id)->firstOrFail()->body);
     }
+
+    public function test_admin_can_open_all_learning_pages_and_replace_a_video_with_text(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        foreach (['categories', 'courses', 'chapters', 'lessons', 'subscription-plans', 'subscriptions'] as $page) {
+            $this->get('/admin/'.$page)->assertOk();
+        }
+        $lesson = Lesson::factory()->create(['kind' => 'video', 'youtube_id' => 'aB3d_5-8Jkk', 'body' => null]);
+        Livewire::test(ManageLessons::class)->callAction(TestAction::make('edit')->table($lesson), ['kind' => 'text', 'body' => 'Contoh revisi'])->assertHasNoActionErrors();
+        $this->assertNull($lesson->refresh()->youtube_id);
+        $this->assertSame('Contoh revisi', $lesson->body);
+        Livewire::test(ManageLessons::class)->callAction(TestAction::make('edit')->table($lesson), ['kind' => 'video', 'youtube_url' => 'https://youtu.be/aB3d_5-8Jkk'])->assertHasNoActionErrors();
+        $this->assertNull($lesson->refresh()->body);
+        $this->assertSame('aB3d_5-8Jkk', $lesson->youtube_id);
+    }
 }

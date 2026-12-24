@@ -25,13 +25,23 @@ class CategoryResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([TextInput::make('name')->label('Nama kategori')->required()->maxLength(120), TextInput::make('slug')->label('Slug URL')->required()->maxLength(180)->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')->unique(ignoreRecord: true)->helperText('Contoh: dasar-servis-hp')])->columns(2);
+        return $schema->components([
+            TextInput::make('name')->label('Nama kategori')->required()->maxLength(120),
+            TextInput::make('slug')->label('Slug URL')->required()->maxLength(180)->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')->unique(ignoreRecord: true)
+                ->helperText('Contoh: dasar-servis-hp'),
+        ])->columns(2);
     }
 
     public static function table(Table $table): Table
     {
-        return $table->columns([TextColumn::make('name')->label('Nama')->searchable()->sortable(), TextColumn::make('slug')->label('Slug'), TextColumn::make('courses_count')->counts('courses')->label('Kursus')])
-            ->recordActions([EditAction::make()->label('Ubah')]);
+        return $table->columns([
+            TextColumn::make('name')->label('Nama')->searchable()->sortable(),
+            TextColumn::make('slug')->label('Slug'),
+            TextColumn::make('courses_count')->counts('courses')->label('Kursus'),
+        ])
+            ->recordActions([
+                EditAction::make()->label('Ubah'),
+            ]);
     }
 
     public static function getPages(): array

@@ -1,5 +1,15 @@
 # Status proyek
 
+## M2 · Materi dan akses
+
+- [Rencana M2](superpowers/plans/2026-12-24-m2-learning.md) disetujui. Cabang m2-learning dimulai dari main e519f35. Remote origin kini terkonfigurasi. Tidak ada push oleh pelaksana M2.
+- PHP CLI dan Composer memakai PHP 8.5.14. Perintah php artisan migrate:status memverifikasi tiga migration M2 di vbatverse_testing dan vbatverse_local pada MySQL 3307. Semua sudah berjalan. Pada tahap pertama, pemotongan log di PowerShell menyembunyikan kode gagal dua tes Filament. Empat tabel materi sempat dibuat lokal sebelum kedua tes lulus. Tabel diperiksa kosong, formulir diperbaiki dan tes diulang. Langkah selanjutnya memeriksa kode keluar sebelum membaca cuplikan log. Tidak ada reset atau seeding lokal.
+- Panel menyediakan Kategori, Kursus, Bab, Pelajaran, Paket bulanan dan Langganan siswa. Pratinjau memakai teks ter-escape atau iframe tetap. Kursus terbit harus mempunyai bab dan pelajaran terbit. Lihat [panduan penerbitan](../README.md#menerbitkan-kursus-dan-menguji-akses).
+- Ringkasan publik, pendaftaran per siswa, halaman pelajaran dan profil tersedia. Server menghitung hak aktif pada setiap permintaan. Pendaftaran tetap ada setelah masa aktif habis. Semua sisa periode dibatalkan saat dicabut. Tautan YouTube bisa dibagikan di luar aplikasi. Pemutaran video unlisted asli dan izin semat harus diperiksa pengajar. Belum ada video asli untuk diuji.
+- Tes awal ContentTest, SubscriptionTest dan CourseAccessTest gagal sebelum implementasi lalu lulus. Tes tambahan menemukan header no-store belum disetel, kemudian lulus setelah perbaikan. Uji dua koneksi MySQL memeriksa bahwa operasi kedua menunggu kunci baris siswa dalam transaksi uji. Ini uji terarah, belum uji beban.
+- php artisan test, php vendor/bin/pint --test, composer validate --strict, npm.cmd run build dan git diff --check lulus. 39 tes lulus dengan 380 asersi. Apache 8085 memberi 200 pada /up, /login dan /admin/login, 403 pada /.env, 404 pada kursus tidak terdaftar dan 302 ke /admin/login di keenam halaman admin untuk tamu.
+- Peringatan OpenSpout dari M1 masih terbuka. Impor spreadsheet tetap tidak tersedia. Berikutnya susun dan tinjau rencana M3 untuk katalog, progres, lanjut belajar, bookmark dan kuis.
+
 ## Integrasi Git setelah M1
 
 Cabang lokal **main** menjadi acuan pengembangan. Riwayat starter, m0-environment dan m1-accounts sudah digabungkan melalui fast-forward sampai commit 15a333d. Ketiga cabang lama dipertahankan. Mulai cabang M2 dari main. Belum ada remote atau push.

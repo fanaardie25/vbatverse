@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -35,5 +36,16 @@ class LearningPolicy
     public function deleteAny(User $user): bool
     {
         return false;
+    }
+
+    public function enroll(User $user, Course $course): bool
+    {
+        return $user->is_active && $user->role === 'student' && $course->isPublished()
+          && ($course->access_type === 'free' || $user->hasActiveSubscription());
+    }
+
+    public function study(User $user, Course $course): bool
+    {
+        return $this->enroll($user, $course) && $user->enrollments()->where('course_id', $course->id)->exists();
     }
 }

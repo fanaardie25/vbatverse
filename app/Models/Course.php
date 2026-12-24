@@ -35,4 +35,9 @@ class Course extends Model
     {
         return $this->chapters()->where('status', 'published')->whereHas('lessons', fn ($query) => $query->where('status', 'published'))->exists();
     }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
+    }
 }

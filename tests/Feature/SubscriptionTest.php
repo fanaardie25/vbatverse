@@ -10,7 +10,9 @@ use App\Models\User;
 use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -83,5 +85,34 @@ class SubscriptionTest extends TestCase
         $period = $student->subscriptions()->oldest('id')->first();
         $page->callAction(TestAction::make('revoke')->table($period), ['reason' => 'Contoh'])->assertHasNoActionErrors();
         $this->assertFalse($student->hasActiveSubscription());
+    }
+
+    public function test_parallel_activation_waits_for_the_student_lock(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $student = User::factory()->create();
+        $plan = SubscriptionPlan::factory()->create();
+        $id = (string) Str::uuid();
+        $service = app(ManageSubscription::class);
+        $first = $service->activate($student, $plan, $id);
+
+        // Fixtures and the first activation remain uncommitted on the test connection.
+        config(['database.connections.contender' => config('database.connections.mysql')]);
+        $second = DB::connection('contender');
+        $this->assertSame('vbatverse_testing', $second->scalar('SELECT DATABASE()'));
+        $this->assertNotSame(DB::scalar('SELECT CONNECTION_ID()'), $second->scalar('SELECT CONNECTION_ID()'));
+        $second->statement('SET SESSION innodb_lock_wait_timeout = 1');
+        try {
+            DB::setDefaultConnection('contender');
+            $service->activate($student, $plan, $id);
+            $this->fail('Aktivasi kedua harus menunggu kunci siswa.');
+        } catch (QueryException $exception) {
+            $this->assertSame(1205, $exception->errorInfo[1]);
+        } finally {
+            DB::setDefaultConnection('mysql');
+            DB::purge('contender');
+        }
+        $this->assertSame($first->id, $service->activate($student, $plan, $id)->id);
+        $this->assertSame(1, $student->subscriptions()->count());
     }
 }
