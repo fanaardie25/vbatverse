@@ -1,6 +1,15 @@
 # VBATVERSE
 
-Platform belajar servis HP berbasis Laravel. M3 menyediakan katalog, progres, bookmark dan kuis yang dikelola pengajar di Filament. Langganan bulanan diaktifkan secara manual.
+Platform belajar servis HP berbasis Laravel. M4 menyediakan dashboard admin, penyusunan kasus diagnosis dan tinjauan teknis. Siswa menggunakan katalog, progres, bookmark dan kuis. Langganan bulanan diaktifkan secara manual.
+
+## Dashboard dan tinjauan teknis
+
+- [Dashboard admin](http://127.0.0.1:8085/admin) menghitung siswa berstatus aktif, kursus terbit, semua pendaftaran tersimpan dan siswa aktif unik dengan langganan yang berlaku. Akun contoh aktif ikut dihitung. Muat ulang halaman untuk melihat perubahan.
+- Di [Kasus diagnosis](http://127.0.0.1:8085/admin/simulation-cases), pilih pelajaran, catat keluhan, kondisi awal dan fakta yang diketahui pengajar. Tambahkan pertanyaan, tindakan dan pilihan diagnosis. Gunakan kode unik per pilihan. Isi hasil pemeriksaan dan kode bukti bila pilihan menghasilkan bukti. Masukkan setiap kode bukti wajib lalu tekan Enter. Draf boleh disimpan bertahap.
+- Tinjau kasus setelah setiap bukti wajib dapat diperoleh melalui pertanyaan atau tindakan yang memiliki hasil dan tepat satu diagnosis ditandai benar. Diagnosis tidak dapat menghasilkan bukti.
+- Pilih **Tinjau** pada pelajaran, kuis atau kasus. Periksa seluruh isi bersama teknisi. Konfirmasikan hanya setelah pemeriksaan selesai. Server mencatat admin yang mengonfirmasi dan waktu persetujuan. **Lihat tinjauan** membuka pratinjau yang sudah disetujui. Perubahan isi memerlukan pemeriksaan ulang. Mengubah status terbit saja pada pelajaran atau kuis mempertahankan persetujuan.
+- Persetujuan teknis tidak otomatis menerbitkan materi. Periksa materi lama yang masih bertanda Belum ditinjau. Alur terbit pelajaran dan kuis tetap manual. Kasus diagnosis tetap draf dan hanya tersedia untuk admin hingga M6.
+- Opsional untuk pengembangan lokal setelah migrasi, jalankan `php artisan db:seed --class=SimulationCaseSeeder` setelah LearningSeeder. Seeder hanya menambahkan draf Contoh Misi 01 pada pelajaran contoh yang cocok dan belum punya kasus. Hanya pemeriksaan kabel tunggal yang menghasilkan bukti wajib `cable_only`. Draf asli ada di [misi-pertama.md](misi-pertama.md).
 
 ## Belajar dan mengelola kuis
 

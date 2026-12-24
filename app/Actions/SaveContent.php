@@ -49,7 +49,18 @@ class SaveContent
                     throw ValidationException::withMessages(["$path.position" => 'Nomor urut sudah digunakan. Pilih nomor lain.']);
                 }
             }
+            if ($record instanceof Lesson && $record->exists) {
+                $expected = (int) ($data['revision'] ?? $record->revision);
+                $record = Lesson::lockForUpdate()->findOrFail($record->id);
+                if ($record->revision !== $expected) {
+                    throw ValidationException::withMessages(["$path.title" => 'Pelajaran sudah diubah. Buka kembali formulir.']);
+                }
+                $record->revision++;
+            }
             $record->fill($data);
+            if ($record instanceof Lesson && $record->isDirty(['title', 'kind', 'body', 'youtube_id'])) {
+                $record->clearReview();
+            }
             $record->save();
             if ($course->isPublished() && ! $course->hasPublishedLesson()) {
                 throw ValidationException::withMessages(["$path.status" => 'Kursus terbit harus memiliki pelajaran dalam bab terbit. Simpan kursus sebagai draf terlebih dahulu.']);

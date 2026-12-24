@@ -1,6 +1,6 @@
 # Rancangan database MySQL
 
-Status sampai M3. Starter memiliki migration users, password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches dan failed_jobs. Ketiga migration bawaan sudah dijalankan di vbatverse_local dan vbatverse_testing pada M0. Migrasi M1 menambahkan role dan is_active dengan indeks gabungan di users. Tiga migration M2 menambahkan categories, courses, chapters, lessons, subscription_plans, subscriptions dan enrollments. M3 menambah last_lesson_id pada enrollments serta lesson_progress, bookmarks, quizzes, questions, question_options, quiz_attempts dan quiz_answers. Tabel mulai simulation_cases masih usulan.
+Status sampai M4. Starter memiliki migration users, password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches dan failed_jobs. Ketiga migration bawaan sudah dijalankan di vbatverse_local dan vbatverse_testing pada M0. Migrasi M1 menambahkan role dan is_active dengan indeks gabungan di users. Tiga migration M2 menambahkan categories, courses, chapters, lessons, subscription_plans, subscriptions dan enrollments. M3 menambah last_lesson_id pada enrollments serta lesson_progress, bookmarks, quizzes, questions, question_options, quiz_attempts dan quiz_answers. M4 menambahkan simulation_cases dan simulation_choices serta reviewed_by dan reviewed_at pada pelajaran dan kuis. Pelajaran, kuis dan kasus memiliki revision untuk mendeteksi perubahan. Tabel mulai simulation_attempts masih usulan.
 
 ## Relasi dan batas data
 
@@ -20,8 +20,8 @@ Gunakan primary key id, foreign key eksplisit, InnoDB, utf8mb4 dan timestamp UTC
 | questions, question_options | questions.quiz_id, prompt, position. Opsi memiliki question_id, label, position dan is_correct. Validasi satu jawaban benar saat terbit. |
 | quiz_attempts | user_id, quiz_id, snapshot JSON privat, started_at, submitted_at, correct_count, question_count, passed. Indeks siswa, kuis dan waktu. |
 | quiz_answers | quiz_attempt_id, question_key, option_key, is_correct. Unik per percobaan dan soal. Kunci mengacu pada salinan soal. |
-| simulation_cases | lesson_id, title, complaint, initial_conditions, hidden_facts, required_evidence, reviewed_by, reviewed_at, status. |
-| simulation_choices | simulation_case_id, code unik per kasus, kind untuk pertanyaan, tindakan atau diagnosis, label, outcome, hint, evidence_code, is_correct. |
+| simulation_cases | lesson_id, title, complaint, initial_conditions, hidden_facts, required_evidence JSON, reviewed_by, reviewed_at, revision, status draf. |
+| simulation_choices | simulation_case_id, code dan position masing-masing unik per kasus, kind untuk pertanyaan, tindakan atau diagnosis, label, outcome, hint, evidence_code, is_correct. |
 | simulation_attempts | user_id, simulation_case_id, snapshot JSON privat, started_at, finished_at, diagnosis_code, selected_evidence, passed, feedback. Indeks siswa, kasus dan waktu. |
 | simulation_steps | simulation_attempt_id, position, choice_code, outcome, evidence_code, created_at. Urutan unik per percobaan. |
 | reward_grants | user_id, event_type, source_id, xp, coins, granted_at. Unik pada tiga kolom pertama. source_id menunjuk ke pelajaran, kuis atau kasus sesuai jenis. |

@@ -32,3 +32,7 @@ Pengguna menyetujui [rencana M2](superpowers/plans/2026-12-24-m2-learning.md), e
 ## Persetujuan M3 · 24 Desember 2026
 
 Pengguna meminta pengisian data contoh lokal dan menyetujui [rencana M3](superpowers/plans/2026-12-24-m3-lms.md) dengan eksekusi langsung dan satu tinjauan akhir. Cakupan meliputi katalog, progres, bookmark, kuis Filament, seeder kuis draf, penilaian dan riwayat siswa.
+
+## Persetujuan M4 · 24 Desember 2026
+
+Pengguna menyetujui [rencana M4](superpowers/plans/2026-12-24-m4-admin.md) untuk statistik, kasus, seeder draf Misi 01, tinjauan teknis dan uji penerimaan LMS secara langsung dengan satu tinjauan akhir. Status publikasi materi lama dipertahankan. Kasus tetap draf hingga simulator siswa siap.

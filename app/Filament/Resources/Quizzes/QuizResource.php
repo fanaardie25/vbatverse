@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Quizzes;
 
 use App\Actions\SaveQuiz;
+use App\Filament\Actions\ReviewAction;
 use App\Filament\Resources\Quizzes\Pages\ManageQuizzes;
 use App\Models\Quiz;
 use Filament\Actions\EditAction;
@@ -73,8 +74,10 @@ class QuizResource extends Resource
             TextColumn::make('lesson.title')->label('Pelajaran')->searchable(),
             TextColumn::make('questions_count')->counts('questions')->label('Soal'),
             TextColumn::make('pass_percent')->label('Lulus')->suffix('%'),
+            ...ReviewAction::columns(),
             TextColumn::make('status')->label('Status')->badge()->formatStateUsing(fn ($state) => self::STATUSES[$state]),
         ])->recordActions([
+            ReviewAction::make(),
             EditAction::make()->label('Ubah')
                 ->mutateRecordDataUsing(fn (array $data, Quiz $record) => array_replace($data, ['questions' => $record->editorData()]))
                 ->using(fn (Quiz $record, array $data, $livewire) => self::save($record, $data, $livewire)),

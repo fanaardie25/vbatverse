@@ -49,7 +49,11 @@ class SaveQuiz
                     }
                 }
             }
+            $previous = $quiz->reviewed_at ? $quiz->editorData() : null;
             $quiz->fill($validated);
+            if ($quiz->isDirty(['title', 'pass_percent'])) {
+                $quiz->clearReview();
+            }
             $quiz->lesson_id = $lesson->id;
             $quiz->save();
             // Positions belong to this revision. Attempts retain their own immutable snapshot.
@@ -61,6 +65,11 @@ class SaveQuiz
                 $question->options()->where('position', '>', count($item['options']))->delete();
             }
             $quiz->questions()->where('position', '>', count($items))->delete();
+
+            if ($previous !== null && $quiz->reviewed_at && $previous !== $quiz->editorData()) {
+                $quiz->clearReview();
+                $quiz->save();
+            }
 
             return $quiz->refresh();
         }, 3);
