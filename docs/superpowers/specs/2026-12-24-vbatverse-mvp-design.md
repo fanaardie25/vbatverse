@@ -1,6 +1,6 @@
 # Rancangan teknis MVP VBATVERSE
 
-24 Desember 2026 · Draf untuk persetujuan pemilik proyek · Belum diimplementasikan
+24 Desember 2026 · Disetujui pemilik proyek · Implementasi dimulai dari M0
 
 ## Sasaran dan batas
 

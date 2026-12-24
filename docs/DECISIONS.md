@@ -16,3 +16,7 @@
 - Nilai hadiah, level, streak, lencana dan peringkat di [aturan permainan](GAME_MECHANICS.md) masih usulan. Hadiah tidak dibagikan surut otomatis.
 
 Dokumen utama berisi [perbandingan pendekatan dan kriteria selesai](superpowers/specs/2026-12-24-vbatverse-mvp-design.md). Catat persetujuan atau revisi berikut tanggalnya sebelum berpindah tahap.
+
+## Persetujuan M0 · 24 Desember 2026
+
+Pemilik menyetujui rancangan dan rencana M0, PHP 8.5 khusus proyek dan pengerjaan langsung dengan satu tinjauan akhir. PHP 8.5.14 NTS x64 tersedia di .tools/php85 untuk sesi PowerShell proyek. PHP global dan Laragon dipertahankan.
