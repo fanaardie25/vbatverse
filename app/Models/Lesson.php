@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use App\Policies\LearningPolicy;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[UsePolicy(LearningPolicy::class)]
+class Lesson extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['chapter_id', 'title', 'position', 'status', 'kind', 'body', 'youtube_id'];
+
+    public function chapter(): BelongsTo
+    {
+        return $this->belongsTo(Chapter::class);
+    }
+
+    public function getYoutubeUrlAttribute(): ?string
+    {
+        return $this->youtube_id ? 'https://youtu.be/'.$this->youtube_id : null;
+    }
+}

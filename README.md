@@ -1,6 +1,16 @@
 # VBATVERSE
 
-Platform belajar servis HP berbasis Laravel. M1 menyediakan akun siswa dan panel pengelolaan pengguna. Tampilan akun masih berupa draf fungsional. Kursus dan langganan masuk M2.
+Platform belajar servis HP berbasis Laravel. M2 menyediakan akun siswa, pengelolaan materi dan langganan manual di Filament, serta pembelajaran lewat tautan kursus. Katalog dan progres masuk M3.
+
+## Menerbitkan kursus dan menguji akses
+
+1. Masuk ke [panel admin](http://127.0.0.1:8085/admin). Buat [kategori](http://127.0.0.1:8085/admin/categories), lalu [kursus](http://127.0.0.1:8085/admin/courses) berstatus **Draf**. Pilih akses Gratis atau Premium. Gunakan slug unik, misalnya dasar-servis-hp.
+2. Buat [bab](http://127.0.0.1:8085/admin/chapters) dan [pelajaran](http://127.0.0.1:8085/admin/lessons). Nomor urut harus unik dalam setiap induk. Gunakan teks biasa atau tautan HTTPS YouTube unlisted. Pilih **Pratinjau**. Pastikan video bisa disematkan dan periksa statusnya di YouTube. Pemilik tautan langsung bisa membagikannya.
+3. Setelah materi ditinjau teknisi, terbitkan pelajaran dan babnya, lalu terbitkan kursus. Untuk menyembunyikan pelajaran atau bab terakhir, kembalikan kursus ke Draf dahulu. Gunakan Arsip untuk menyimpan riwayat.
+4. Pilih **Buka kursus**, salin alamat halaman dan buka di jendela privat sebagai siswa. Alamat lokal berbentuk `http://127.0.0.1:8085/courses/{slug}` dan berlaku di komputer ini saja. Masuk atau buat akun, lalu pilih **Daftar kursus**. Siswa bisa kembali lewat [Profil saya](http://127.0.0.1:8085/profile).
+5. Untuk premium, buat [paket bulanan](http://127.0.0.1:8085/admin/subscription-plans) aktif. Buka [langganan siswa](http://127.0.0.1:8085/admin/subscriptions), pilih **Aktifkan atau perpanjang** dan cari siswa. Setiap aktivasi baru menambah satu bulan kalender untuk seluruh kursus premium. Tidak ada penagihan otomatis. **Cabut akses** memerlukan alasan dan membatalkan semua sisa periode siswa. Pendaftaran tetap tersimpan.
+
+Jika memerlukan draf latihan lokal, setelah memastikan target database lokal jalankan `php artisan db:seed --class=LearningSeeder`. Seeder ini opsional. Draf berlabel Contoh perlu ditinjau teknisi sebelum terbit.
 
 ## Menjalankan VBATVERSE di Windows
 

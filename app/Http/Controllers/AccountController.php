@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
@@ -31,7 +32,7 @@ class AccountController extends Controller
         Auth::login(User::create($data));
         $request->session()->regenerate();
 
-        return to_route('profile');
+        return $this->afterLogin($request);
     }
 
     public function login(Request $request): RedirectResponse
@@ -46,7 +47,7 @@ class AccountController extends Controller
         }
         $request->session()->regenerate();
 
-        return to_route('profile');
+        return $this->afterLogin($request);
     }
 
     public function logout(Request $request): RedirectResponse
@@ -134,5 +135,36 @@ class AccountController extends Controller
         }
 
         return to_route('login')->with('status', 'Kata sandi diperbarui. Silakan masuk.');
+    }
+
+    private function afterLogin(Request $request): RedirectResponse
+    {
+        $id = $request->session()->pull('entry_course');
+        if ($id && $request->user()->role === 'student') {
+            $course = Course::where('status', 'published')->find($id);
+            if ($course) {
+                return to_route('courses.show', $course->slug);
+            }
+        }
+
+        return to_route('profile');
+    }
+
+    public function profile(Request $request): View
+    {
+        $student = $request->user();
+        if ($student->isActiveAdmin()) {
+            return view('account.profile');
+        }
+
+        $now = now();
+        $periods = $student->subscriptions()->whereNull('revoked_at')->where('ends_at', '>', $now)
+            ->with('subscriptionPlan')->orderBy('starts_at')->get();
+        $period = $periods->first(fn ($item) => $item->starts_at->lte($now));
+        $endsAt = $periods->last()?->ends_at;
+        $courses = $student->enrollments()->withWhereHas('course', fn ($query) => $query->where('status', 'published'))
+            ->latest('enrolled_at')->get();
+
+        return view('account.profile', compact('period', 'endsAt', 'courses'));
     }
 }

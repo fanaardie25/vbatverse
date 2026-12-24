@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\CourseController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->controller(AccountController::class)->group(function () {
@@ -16,7 +17,13 @@ Route::middleware('guest')->controller(AccountController::class)->group(function
 });
 
 Route::middleware('auth')->controller(AccountController::class)->group(function () {
-    Route::view('/profile', 'account.profile')->name('profile');
+    Route::get('/profile', 'profile')->name('profile');
     Route::patch('/profile', 'update')->middleware('throttle:10,1,profile')->name('profile.update');
     Route::post('/logout', 'logout')->name('logout');
+});
+
+Route::controller(CourseController::class)->prefix('courses/{course:slug}')->name('courses.')->group(function () {
+    Route::get('/', 'show')->name('show');
+    Route::post('/enroll', 'enroll')->middleware('auth')->name('enroll');
+    Route::get('/lessons/{lesson}', 'lesson')->middleware('auth')->name('lesson');
 });

@@ -24,3 +24,7 @@ Pemilik menyetujui rancangan dan rencana M0, PHP 8.5 khusus proyek dan pengerjaa
 ## Persetujuan M1 · 24 Desember 2026
 
 Pengguna menyetujui implementasi langsung, satu tinjauan akhir, Apache khusus proyek 127.0.0.1:8085, MySQL 3307, akun siswa dan Filament Pengguna. Admin dibuat lewat terminal lokal. Tidak ada sandi admin di repository. Gunakan Mailpit untuk email pengembangan. Konfigurasi Apache utama di port 80 tetap utuh.
+
+## Persetujuan M2 · 24 Desember 2026
+
+Pengguna menyetujui [rencana M2](superpowers/plans/2026-12-24-m2-learning.md), enam resource Filament dan pengujian siswa per tautan dengan satu tinjauan akhir. Pendaftaran kursus dimajukan dari M3. Satu langganan aktif membuka seluruh kursus premium setelah pendaftaran masing-masing. Periode dihitung menurut kalender Jakarta dan disimpan dalam UTC. Tanggal akhir tidak termasuk masa aktif. Pencabutan mengakhiri seluruh sisa periode. Video memakai ID YouTube dari tautan unlisted yang diperiksa pengajar. Katalog, progres, bookmark dan kuis tetap di M3.

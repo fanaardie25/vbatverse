@@ -17,4 +17,7 @@
         @endif
         <form method="post" action="{{ route('logout') }}">@csrf<button class="link">Keluar</button></form>
     </div>
+    @if (!auth()->user()->isActiveAdmin())
+        @include('courses.profile')
+    @endif
 @endsection
