@@ -36,3 +36,7 @@ Pengguna meminta pengisian data contoh lokal dan menyetujui [rencana M3](superpo
 ## Persetujuan M4 · 24 Desember 2026
 
 Pengguna menyetujui [rencana M4](superpowers/plans/2026-12-24-m4-admin.md) untuk statistik, kasus, seeder draf Misi 01, tinjauan teknis dan uji penerimaan LMS secara langsung dengan satu tinjauan akhir. Status publikasi materi lama dipertahankan. Kasus tetap draf hingga simulator siswa siap.
+
+## Pelaksanaan M5 · 24 Desember 2026
+
+Pengguna mengarahkan pelaksanaan langsung tanpa putaran persetujuan baru. [Rencana M5](superpowers/plans/2026-12-24-m5-rewards.md) memakai angka dari rancangan MVP dan GAME_MECHANICS. Penyelesaian pelajaran baru bernilai 10 XP, kelulusan kuis bernilai 20 XP dan 2 koin. Nilai ini dipilih dari usulan proyek oleh pelaksana. Peringkat menampilkan alias otomatis. Hasil lama tidak diberi hadiah surut. Hadiah untuk simulasi menunggu M6.
