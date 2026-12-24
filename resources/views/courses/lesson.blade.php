@@ -4,5 +4,6 @@
     <article class="space-y-3 leading-relaxed">
         @include('components.lesson-content')
     </article>
+    <livewire:lesson-tools :lesson-id="$lesson->id" />
     <a href="{{ route('courses.show', $course->slug) }}" class="link mt-6">Kembali ke kursus</a>
 @endsection

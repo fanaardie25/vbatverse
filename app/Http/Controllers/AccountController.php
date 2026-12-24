@@ -165,6 +165,9 @@ class AccountController extends Controller
         $courses = $student->enrollments()->withWhereHas('course', fn ($query) => $query->where('status', 'published'))
             ->latest('enrolled_at')->get();
 
-        return view('account.profile', compact('period', 'endsAt', 'courses'));
+        $bookmarks = $student->bookmarks()->with('lesson.chapter.course')->latest('id')->get()
+            ->filter(fn ($item) => $student->can('learn', $item->lesson));
+
+        return view('account.profile', compact('period', 'endsAt', 'courses', 'bookmarks'));
     }
 }

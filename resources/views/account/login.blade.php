@@ -9,4 +9,5 @@
         <button class="primary">Masuk</button>
     </form>
     <p class="text-sm">Belum punya akun? <a href="{{ route('register') }}" class="link">Daftar</a></p>
+    <a class="link" href="{{ route('courses.index') }}">Lihat katalog kursus</a>
 @endsection

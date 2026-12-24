@@ -9,6 +9,13 @@
     @forelse ($courses as $item)
         <a class="link block wrap-anywhere" href="{{ route('courses.show', $item->course->slug) }}">{{ $item->course->title }}</a>
     @empty
-        <p class="text-sm">Buka tautan kursus dari pengajar untuk mendaftar.</p>
+        <p class="text-sm">Pilih kursus di katalog untuk mulai belajar.</p>
+    @endforelse
+    <a href="{{ route('courses.index') }}" class="link">Katalog kursus</a>
+    <h2 class="mt-4 text-lg font-bold">Bookmark</h2>
+    @forelse ($bookmarks as $item)
+        <div><a class="link wrap-anywhere" href="{{ route('courses.lesson', [$item->lesson->chapter->course->slug,$item->lesson]) }}">{{ $item->lesson->title }}</a></div>
+    @empty
+        <p class="text-sm">Belum ada bookmark yang bisa dibuka.</p>
     @endforelse
 </section>
