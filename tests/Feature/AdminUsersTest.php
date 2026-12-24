@@ -110,4 +110,18 @@ class AdminUsersTest extends TestCase
             ->call('create')->assertHasFormErrors(['role', 'password']);
         $this->assertDatabaseMissing('users', ['email' => $email]);
     }
+
+    public function test_admin_must_confirm_current_password_to_change_own_credentials(): void
+    {
+        $admin = $this->enterPanel();
+        $newEmail = fake()->safeEmail();
+        $changes = ['email' => $newEmail, 'password' => 'Sandi-Contoh-123', 'password_confirmation' => 'Sandi-Contoh-123'];
+        $page = Livewire::test(EditUser::class, ['record' => $admin->id]);
+        $page->fillForm($changes)->call('save')->assertHasFormErrors(['current_password']);
+        $this->assertSame($admin->email, $admin->fresh()->email);
+        $page->fillForm(['current_password' => 'salah'])->call('save')->assertHasFormErrors(['current_password']);
+        $page->fillForm($changes + ['current_password' => 'password'])->call('save')->assertHasNoFormErrors();
+        $this->assertSame($newEmail, $admin->fresh()->email);
+        $this->assertTrue(password_verify('Sandi-Contoh-123', $admin->fresh()->password));
+    }
 }

@@ -3,8 +3,10 @@
 namespace App\Actions;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -16,13 +18,21 @@ class SaveUser
             // Serialize admin changes before rechecking the actor and last-admin rule.
             $admins = User::where('role', 'admin')->where('is_active', true)
                 ->orderBy('id')->lockForUpdate()->get();
-            $actor = $admins->find(auth()->id());
+            $actor = $admins->find(Auth::id());
             abort_unless($actor, 403);
 
             $record = $user ? User::lockForUpdate()->findOrFail($user->id) : new User;
             Gate::forUser($actor)->authorize($user ? 'update' : 'create', $user ? $record : User::class);
 
             $record->fill(['name' => $data['name'], 'email' => Str::lower($data['email'])]);
+            $changesCredentials = $record->isDirty('email') || filled($data['password'] ?? null);
+            if ($actor->is($record) && $changesCredentials
+                && ! Hash::check((string) ($data['current_password'] ?? ''), $actor->password)) {
+                throw ValidationException::withMessages([
+                    'data.current_password' => 'Masukkan kata sandi saat ini untuk mengubah email atau kata sandi sendiri.',
+                ]);
+            }
+
             $record->role = $data['role'];
             $record->is_active = $data['is_active'];
 

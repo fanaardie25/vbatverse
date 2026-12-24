@@ -8,10 +8,12 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class AccountController extends Controller
 {
@@ -93,7 +95,11 @@ class AccountController extends Controller
     public function forgot(Request $request): RedirectResponse
     {
         $data = $request->validate(['email' => ['required', 'email', 'max:255']]);
-        Password::sendResetLink($data + ['is_active' => true]);
+        try {
+            DB::transaction(fn () => Password::sendResetLink($data + ['is_active' => true]));
+        } catch (TransportExceptionInterface) {
+            Log::warning('Pengiriman tautan reset gagal. Periksa sambungan layanan email.');
+        }
 
         return back()->with('status', 'Jika akun aktif terdaftar, tautan akan dikirim ke email tersebut. Periksa kotak masuk dan folder spam.');
     }

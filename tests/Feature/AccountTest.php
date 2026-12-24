@@ -78,4 +78,22 @@ class AccountTest extends TestCase
         }
         $this->post('/login', $data)->assertTooManyRequests();
     }
+
+    public function test_unavailable_smtp_does_not_disclose_accounts_or_leave_a_reset_token(): void
+    {
+        config([
+            'mail.default' => 'smtp',
+            'mail.mailers.smtp.url' => null,
+            'mail.mailers.smtp.host' => '127.0.0.1',
+            'mail.mailers.smtp.port' => 1,
+            'mail.mailers.smtp.timeout' => 1,
+        ]);
+        $user = User::factory()->create();
+        $this->from('/forgot-password')->post('/forgot-password', ['email' => fake()->safeEmail()])
+            ->assertRedirect('/forgot-password')->assertSessionHas('status');
+        $message = session('status');
+        $this->from('/forgot-password')->post('/forgot-password', ['email' => $user->email])
+            ->assertRedirect('/forgot-password')->assertSessionHas('status', $message);
+        $this->assertDatabaseMissing('password_reset_tokens', ['email' => $user->email]);
+    }
 }

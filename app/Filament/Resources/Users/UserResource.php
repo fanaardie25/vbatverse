@@ -46,6 +46,10 @@ class UserResource extends Resource
                 ->dehydrated(fn (?string $state): bool => filled($state)),
             TextInput::make('password_confirmation')->label('Konfirmasi kata sandi')
                 ->password()->autocomplete('new-password')->dehydrated(false),
+            TextInput::make('current_password')->label('Kata sandi saat ini')
+                ->password()->autocomplete('current-password')
+                ->visible(fn (?User $record): bool => $record?->is(auth()->user()) ?? false)
+                ->helperText('Wajib untuk mengganti email atau kata sandi Anda sendiri.'),
         ])->columns(2);
     }
 
