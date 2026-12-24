@@ -1,5 +1,10 @@
 # Status proyek
 
+## Integrasi Git setelah M1
+
+Cabang lokal **main** menjadi acuan pengembangan. Riwayat starter, m0-environment dan m1-accounts sudah digabungkan melalui fast-forward sampai commit 15a333d. Ketiga cabang lama dipertahankan. Mulai cabang M2 dari main. Belum ada remote atau push.
+
+
 ## 24 Desember 2026 · M1 akun dan pengelolaan pengguna
 
 - [Rencana M1](superpowers/plans/2026-12-24-m1-accounts.md) disetujui. Cabang m1-accounts menyertakan lock Filament dari tahap sebelumnya. Tidak ada push.
