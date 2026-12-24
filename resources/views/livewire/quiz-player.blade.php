@@ -6,6 +6,11 @@
         <div role="status" class="mb-4">
             <p class="text-2xl font-bold">{{ $result->score() }}% · {{ $result->passed ? 'Lulus' : 'Belum lulus' }}</p>
             <p>{{ $result->correct_count }} dari {{ $result->question_count }} jawaban benar.</p>
+            @if ($rewardGranted)
+                <a class="link mr-3" href="{{ route('rewards.index') }}">+20 XP · +2 koin · Lihat hadiah</a>
+            @elseif ($result->passed)
+                <p class="mt-2 text-sm text-slate-600">Hadiah kuis sudah diterima. Latihan ini tetap tercatat.</p>
+            @endif
             <a href="{{ route('profile') }}#riwayat-kuis" class="link">Riwayat kuis</a>
         </div>
         <button class="primary" wire:click="start" wire:loading.attr="disabled">Ulangi kuis</button>

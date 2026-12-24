@@ -84,7 +84,7 @@ class RewardGrantTest extends TestCase
     {
         $this->seed(AchievementSeeder::class);
         $this->seed(AchievementSeeder::class);
-        $this->assertSame(2, Achievement::whereIn('code',['first_lesson', 'first_quiz'])->count());
-        $this->assertSame(0,RewardGrant::count());
+        $this->assertSame(2, Achievement::whereIn('code', ['first_lesson', 'first_quiz'])->count());
+        $this->assertSame(0, RewardGrant::count());
     }
 }

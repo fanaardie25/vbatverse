@@ -15,9 +15,11 @@ class LessonTools extends Component
     #[Locked]
     public int $lessonId;
 
+    private bool $rewardGranted = false;
+
     public function complete(): void
     {
-        app(TrackLearning::class)->withAccess($this->lessonId, function (User $user, Lesson $lesson) {
+        $this->rewardGranted = app(TrackLearning::class)->withAccess($this->lessonId, function (User $user, Lesson $lesson) {
             $progress = $user->progress()->firstOrCreate(['lesson_id' => $lesson->id], ['completed_at' => now()]);
 
             return app(GrantReward::class)->lesson($user, $progress);
@@ -42,6 +44,7 @@ class LessonTools extends Component
         $user = auth()->user();
 
         return view('livewire.lesson-tools', [
+            'rewardGranted' => $this->rewardGranted,
             'saved' => $user->bookmarks()->where('lesson_id', $lesson->id)->exists(),
             'done' => $user->progress()->where('lesson_id', $lesson->id)->exists(),
             'next' => app(TrackLearning::class)->summary($user->enrollments()->where('course_id', $lesson->chapter->course_id)->firstOrFail())['next'],
