@@ -43,7 +43,7 @@ class SimulationCaseResource extends Resource
                 ->getOptionLabelFromRecordUsing(fn ($record) => $record->chapter->course->title.' / '.$record->chapter->title.' / '.$record->title)
                 ->searchable()->preload()->required()->disabledOn('edit')->columnSpanFull(),
             TextInput::make('title')->label('Judul kasus')->required()->maxLength(255)->columnSpanFull()
-                ->helperText('Kasus tetap draf dan hanya tersedia di panel admin. Perubahan membatalkan tinjauan.'),
+                ->helperText('Kasus tetap draf dan hanya tersedia di panel admin. Perubahan isi membatalkan tinjauan.'),
             Textarea::make('complaint')->label('Keluhan pelanggan')->maxLength(5000),
             Textarea::make('initial_conditions')->label('Kondisi awal')->maxLength(5000),
             Textarea::make('hidden_facts')->label('Fakta tersembunyi untuk pengajar')->maxLength(5000)->columnSpanFull(),

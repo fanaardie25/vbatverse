@@ -28,7 +28,6 @@ class SaveSimulationCase
                 }
                 $case->revision++;
 
-                $case->clearReview();
             } else {
                 $case->lesson_id = Lesson::sharedLock()->findOrFail($data['lesson_id'])->id;
             }
@@ -50,9 +49,13 @@ class SaveSimulationCase
                 'choices.*.is_correct' => ['boolean'],
             ], ['distinct' => 'Kode harus unik dalam kasus ini.', 'regex' => 'Gunakan huruf kecil, angka dan garis bawah, diawali huruf. Maksimal 64 karakter.'])->validate();
 
+            $previousChoices = $case->reviewed_at ? $case->editorData() : null;
             $case->fill($values);
             $case->required_evidence = array_values($values['required_evidence'] ?? []);
             $case->status = 'draft';
+            if ($case->isDirty(['title', 'complaint', 'initial_conditions', 'hidden_facts', 'required_evidence'])) {
+                $case->clearReview();
+            }
             $case->save();
 
             // Temporarily move existing positions out of the way when two codes swap order.
@@ -70,6 +73,11 @@ class SaveSimulationCase
                 ]);
             }
             $case->choices()->where('position', '>', count($choices))->delete();
+
+            if ($case->reviewed_at && $previousChoices !== $case->unsetRelation('choices')->editorData()) {
+                $case->clearReview();
+                $case->save();
+            }
 
             return $case->refresh();
         }, 3);

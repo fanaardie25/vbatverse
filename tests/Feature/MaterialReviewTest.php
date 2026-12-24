@@ -119,4 +119,19 @@ class MaterialReviewTest extends TestCase
         $quiz = app(SaveQuiz::class)->handle($quiz, $input);
         $this->assertNull($quiz->reviewed_by);
     }
+
+    public function test_saving_the_same_case_keeps_approval_but_changing_an_outcome_invalidates_it(): void
+    {
+        $input = $this->caseData(Lesson::factory()->create());
+        $save = app(SaveSimulationCase::class);
+        $case = $save->handle(new SimulationCase, $input);
+        app(ReviewMaterial::class)->handle($case, $case->revision);
+        $case = $save->handle($case, $input + ['revision' => $case->revision]);
+        $this->assertSame($this->admin->id, $case->reviewed_by);
+        $this->assertNotNull($case->reviewed_at);
+        $input['choices'][1]['outcome'] = 'Hasil berubah';
+        $case = $save->handle($case, $input + ['revision' => $case->revision]);
+        $this->assertNull($case->reviewed_at);
+        $this->assertNull($case->reviewed_by);
+    }
 }
