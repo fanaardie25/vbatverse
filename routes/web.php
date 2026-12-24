@@ -22,8 +22,10 @@ Route::middleware('auth')->controller(AccountController::class)->group(function 
     Route::post('/logout', 'logout')->name('logout');
 });
 
+Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
 Route::controller(CourseController::class)->prefix('courses/{course:slug}')->name('courses.')->group(function () {
     Route::get('/', 'show')->name('show');
     Route::post('/enroll', 'enroll')->middleware('auth')->name('enroll');
+    Route::get('/continue', 'resume')->middleware('auth')->name('continue');
     Route::get('/lessons/{lesson}', 'lesson')->middleware('auth')->name('lesson');
 });

@@ -54,4 +54,14 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->hasMany(Enrollment::class);
     }
+
+    public function progress(): HasMany
+    {
+        return $this->hasMany(LessonProgress::class);
+    }
+
+    public function bookmarks(): HasMany
+    {
+        return $this->hasMany(Bookmark::class);
+    }
 }

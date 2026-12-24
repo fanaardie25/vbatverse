@@ -9,6 +9,24 @@
     @forelse ($courses as $item)
         <a class="link block wrap-anywhere" href="{{ route('courses.show', $item->course->slug) }}">{{ $item->course->title }}</a>
     @empty
-        <p class="text-sm">Buka tautan kursus dari pengajar untuk mendaftar.</p>
+        <p class="text-sm">Pilih kursus di katalog untuk mulai belajar.</p>
     @endforelse
+    <a href="{{ route('courses.index') }}" class="link">Katalog kursus</a>
+    <h2 class="mt-4 text-lg font-bold">Bookmark</h2>
+    @forelse ($bookmarks as $item)
+        <div><a class="link wrap-anywhere" href="{{ route('courses.lesson', [$item->lesson->chapter->course->slug,$item->lesson]) }}">{{ $item->lesson->title }}</a></div>
+    @empty
+        <p class="text-sm">Belum ada bookmark yang bisa dibuka.</p>
+    @endforelse
+    <h2 class="mt-5 text-lg font-bold" id="riwayat-kuis">Riwayat kuis</h2>
+    @forelse ($history as $attempt)
+        <article class="border-b border-stone-300 py-3 wrap-anywhere">
+            <h3 class="font-semibold">{{ $attempt->snapshot['title'] }}</h3>
+            <p>{{ $attempt->score() }}% · {{ $attempt->passed ? 'Lulus' : 'Belum lulus' }}</p>
+            <p class="text-sm text-slate-600">{{ $attempt->submitted_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</p>
+        </article>
+    @empty
+        <p class="text-sm">Belum ada kuis yang diselesaikan.</p>
+    @endforelse
+    <x-pages :pages="$history" />
 </section>

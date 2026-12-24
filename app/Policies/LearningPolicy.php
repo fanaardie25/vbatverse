@@ -3,6 +3,8 @@
 namespace App\Policies;
 
 use App\Models\Course;
+use App\Models\Lesson;
+use App\Models\Quiz;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -47,5 +49,15 @@ class LearningPolicy
     public function study(User $user, Course $course): bool
     {
         return $this->enroll($user, $course) && $user->enrollments()->where('course_id', $course->id)->exists();
+    }
+
+    public function learn(User $user, Lesson $lesson): bool
+    {
+        return $lesson->status === 'published' && $lesson->chapter->status === 'published' && $this->study($user, $lesson->chapter->course);
+    }
+
+    public function takeQuiz(User $user, Quiz $quiz): bool
+    {
+        return $quiz->status === 'published' && $this->learn($user, $quiz->lesson);
     }
 }

@@ -1,5 +1,22 @@
 # Status proyek
 
+## M3 · Katalog dan kuis
+
+- Cabang m3-lms dari main 64aca35. Setelah verifikasi, pengguna memilih push m3-lms dan pembukaan Pull Request ke main. Penggabungan menunggu keputusan terpisah. Katalog /courses menampilkan kursus terbit dengan filter kategori dan akses. Pendaftaran memakai M2. Progres hanya menghitung pelajaran yang terbit dalam bab terbit. Lanjut belajar memilih pelajaran terakhir yang belum selesai, lalu urutan pertama yang belum selesai. Bookmark pribadi di profil disaring ulang sesuai akses.
+- Filament /admin/quizzes mengelola satu kuis per pelajaran, urutan soal dan pilihan, ambang dan revisi. QuizSeeder dijalankan secara eksplisit lewat db:seed --class=QuizSeeder setelah verifikasi vbatverse_local. Satu kuis draf berlabel Contoh dengan 2 soal, masing-masing 2 pilihan, ambang 70%. Seeder tidak menerbitkan materi. Saat pemeriksaan berikutnya kursus, bab dan pelajaran lokal sudah berstatus terbit. Status tersebut dipertahankan, tamu hanya mendapat ringkasan dan tautan masuk. Pengajar perlu memeriksa materi contoh sebelum digunakan siswa.
+- Livewire dan aksi server memeriksa ulang izin pada setiap tindakan. Nilai memakai salinan privat saat mulai dan perbandingan sebelum pembulatan. Riwayat pribadi menampilkan hasil dan waktu WIB setelah akses habis. Pilihan yang belum dikirim tidak bertahan saat halaman dimuat ulang. Kuis tidak mengubah progres.
+- TDD dimulai dari 4 kegagalan LearningProgressTest, 3 QuizAdminTest dan 3 QuizAttemptTest. Tes fitur lulus setelah implementasi. ConcurrentQuizTest menguji dua koneksi MySQL independen dengan data terisolasi, pengiriman kedua menunggu kunci dan tidak mengganti nilai atau menambah baris jawaban.
+- php artisan migrate --env=testing dijalankan lebih dahulu untuk ketiga migrasi. Setelah tes lulus, php artisan migrate dijalankan lokal. php artisan migrate:status pada kedua target menunjukkan semua sudah berjalan. Tidak ada reset database. php artisan test lulus 53 tes dengan 504 asersi. php vendor/bin/pint --test, composer validate --strict, npm.cmd run build dan git diff --check lulus.
+- Pemeriksaan HTTP Apache 8085 mencakup katalog, ringkasan kursus untuk tamu, pengalihan panel untuk tamu dan proteksi /.env. Edge di 375 dan 1280 piksel memakai server sementara 127.0.0.1:18086 dan vbatverse_testing. Uji dari katalog, login, pendaftaran kursus, lanjut belajar, bookmark, selesai, kuis hingga riwayat. Klik awal sempat mendahului kesiapan Livewire. Kontrol diberi wire:cloak sampai siap. Akun dan materi khusus pengujian dibersihkan berdasarkan ID uji.
+- Tinjauan independen pada kode inti tidak menemukan masalah kritis. Pemeriksaan peninjau atas seluruh diff terbatas oleh pembacaan yang terhenti. Pemeriksaan pelaksana mencakup relasi terurut, policy pemilik, batas unik, salinan privat, riwayat terkunci dan transaksi admin. Tes tambahan untuk perubahan urutan bab lulus. Tes 13 kursus menemukan navigasi halaman belum memakai bahasa Indonesia. Setelah perbaikan, filter dan label navigasi lulus. Hasil akhir php artisan test sebanyak 55 tes dengan 516 asersi. Pint dan build aset lulus kembali.
+- Berikutnya M4 untuk panel kasus, peninjauan materi, statistik riil serta uji penerimaan. Peringatan OpenSpout dan pemeriksaan video YouTube asli dari M2 tetap berlaku.
+
+## Persiapan M3 · LMS
+
+- PR #1 M2 sudah digabung di GitHub. main lokal disinkronkan secara fast-forward ke 64aca35. Cabang m3-lms dibuat dari titik itu.
+- Sesuai permintaan pengguna, ProjectDatabase::verify memeriksa vbatverse_local pada port 3307 sebelum menjalankan db:seed --class=LearningSeeder dan db:seed --class=DatabaseSeeder melalui Artisan. Jumlah kategori, kursus, bab dan pelajaran berubah dari nol menjadi satu masing-masing. Kursus, bab dan pelajaran masih draf. Satu akun Siswa Contoh dibuat dengan sandi acak. Tidak ada reset atau publikasi.
+- PHP CLI dan Composer memakai 8.5.14, Laravel 12.78.0. php artisan migrate:status --env=testing menunjukkan seluruh migrasi M2 sudah berjalan. php artisan test lulus 42 tes dengan 392 asersi. [Rencana M3](superpowers/plans/2026-12-24-m3-lms.md) disetujui. URL draf lokal mengembalikan 404 untuk tamu.
+
 ## M2 · Materi dan akses
 
 - [Rencana M2](superpowers/plans/2026-12-24-m2-learning.md) disetujui. Cabang m2-learning dimulai dari main e519f35. Remote origin kini terkonfigurasi. Setelah verifikasi, pengguna memilih push m2-learning dan pembukaan Pull Request ke main. Penggabungan menunggu keputusan terpisah.
