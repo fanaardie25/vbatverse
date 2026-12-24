@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[UsePolicy(LearningPolicy::class)]
 class Lesson extends Model
@@ -23,5 +24,10 @@ class Lesson extends Model
     public function getYoutubeUrlAttribute(): ?string
     {
         return $this->youtube_id ? 'https://youtu.be/'.$this->youtube_id : null;
+    }
+
+    public function quiz(): HasOne
+    {
+        return $this->hasOne(Quiz::class);
     }
 }

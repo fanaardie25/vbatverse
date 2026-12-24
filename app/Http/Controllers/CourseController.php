@@ -79,6 +79,6 @@ class CourseController extends Controller
         $enrollment = $request->user()->enrollments()->where('course_id', $course->id)->firstOrFail();
         $next = app(TrackLearning::class)->summary($enrollment)['next'];
 
-        return $next ? to_route('courses.lesson', [$course->slug, $next]) : to_route('courses.show',$course->slug);
+        return $next ? to_route('courses.lesson', [$course->slug, $next]) : to_route('courses.show', $course->slug);
     }
 }
