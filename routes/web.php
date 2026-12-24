@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\RewardController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->controller(AccountController::class)->group(function () {
@@ -22,6 +23,8 @@ Route::middleware('auth')->controller(AccountController::class)->group(function 
     Route::post('/logout', 'logout')->name('logout');
 });
 
+Route::get('/rewards', [RewardController::class, 'index'])->middleware('auth')->name('rewards.index');
+Route::get('/leaderboard', [RewardController::class, 'leaderboard'])->name('leaderboard');
 Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
 Route::controller(CourseController::class)->prefix('courses/{course:slug}')->name('courses.')->group(function () {
     Route::get('/', 'show')->name('show');

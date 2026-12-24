@@ -1,4 +1,8 @@
 <section class="mt-5 border-t border-stone-300 pt-4">
+    <nav class="mb-3 flex gap-5">
+        <a href="{{ route('rewards.index') }}" class="link">Hadiah saya</a>
+        <a href="{{ route('leaderboard') }}" class="link">Papan peringkat</a>
+    </nav>
     <h2 class="text-lg font-bold">Langganan</h2>
     @if ($period)
         <p class="text-sm">{{ $period->subscriptionPlan->name }} · Aktif hingga {{ $endsAt->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</p>
