@@ -3,11 +3,13 @@
 namespace App\Filament\Resources\Lessons;
 
 use App\Actions\SaveContent;
+use App\Filament\Actions\ReviewAction;
 use App\Filament\Resources\Lessons\Pages\ManageLessons;
 use App\Models\Lesson;
 use App\Support\YouTube;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -35,6 +37,7 @@ class LessonResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
+            Hidden::make('revision'),
             Select::make('chapter_id')->label('Bab')->relationship('chapter', 'title', fn ($query) => $query->with('course'))
                 ->getOptionLabelFromRecordUsing(fn ($record) => $record->course->title.' / '.$record->title)->searchable()->preload()->required()->disabledOn('edit'),
             TextInput::make('title')->label('Judul')->required()->maxLength(255),
@@ -62,9 +65,11 @@ class LessonResource extends Resource
             TextColumn::make('position')->label('Urutan')->sortable(),
             TextColumn::make('title')->label('Judul')->searchable()->sortable(),
             TextColumn::make('kind')->label('Format')->formatStateUsing(fn ($state) => $state === 'video' ? 'Video' : 'Teks'),
+            ...ReviewAction::columns(),
             TextColumn::make('status')->label('Status')->badge()->formatStateUsing(fn ($state) => self::STATUSES[$state]),
         ])
             ->recordActions([
+                ReviewAction::make(),
                 Action::make('preview')->label('Pratinjau')
                     ->modalHeading(fn (Lesson $record) => $record->title)
                     ->modalContent(fn (Lesson $record) => view('components.lesson-content', ['lesson' => $record]))->modalSubmitAction(false)->modalCancelActionLabel('Tutup'),

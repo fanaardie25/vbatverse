@@ -27,8 +27,8 @@ class SaveSimulationCase
                     throw ValidationException::withMessages(['title' => 'Kasus sudah berubah. Buka ulang formulir untuk memuat revisi terbaru.']);
                 }
                 $case->revision++;
-                $case->reviewed_at = null;
-                $case->reviewed_by = null;
+
+                $case->clearReview();
             } else {
                 $case->lesson_id = Lesson::sharedLock()->findOrFail($data['lesson_id'])->id;
             }

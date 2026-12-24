@@ -81,6 +81,6 @@ class SimulationCaseTest extends TestCase
         $this->assertNull($case->reviewed_at);
         $case->update(['title' => 'Draf pengguna']);
         $this->seed(SimulationCaseSeeder::class);
-        $this->assertSame('Draf pengguna',SimulationCase::sole()->title);
+        $this->assertSame('Draf pengguna', SimulationCase::sole()->title);
     }
 }

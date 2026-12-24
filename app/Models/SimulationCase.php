@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasMaterialReview;
 use App\Policies\LearningPolicy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class SimulationCase extends Model
 {
     use HasFactory;
+    use HasMaterialReview;
 
     protected $fillable = ['lesson_id', 'title', 'complaint', 'initial_conditions', 'hidden_facts', 'required_evidence'];
 

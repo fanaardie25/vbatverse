@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasMaterialReview;
 use App\Policies\LearningPolicy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Quiz extends Model
 {
     use HasFactory;
+    use HasMaterialReview;
 
     protected $fillable = ['lesson_id', 'title', 'status', 'pass_percent'];
 
@@ -28,7 +30,7 @@ class Quiz extends Model
 
     protected function casts(): array
     {
-        return ['pass_percent' => 'integer', 'revision' => 'integer'];
+        return ['pass_percent' => 'integer', 'revision' => 'integer', 'reviewed_at' => 'immutable_datetime'];
     }
 
     public function editorData(): array

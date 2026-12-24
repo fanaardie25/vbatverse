@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\SimulationCases;
 
 use App\Actions\SaveSimulationCase;
+use App\Filament\Actions\ReviewAction;
 use App\Filament\Resources\SimulationCases\Pages\ManageSimulationCases;
 use App\Models\SimulationCase;
 use App\Models\SimulationChoice;
@@ -84,8 +85,10 @@ class SimulationCaseResource extends Resource
             TextColumn::make('title')->label('Kasus')->searchable(),
             TextColumn::make('lesson.title')->label('Pelajaran')->searchable(),
             TextColumn::make('choices_count')->counts('choices')->label('Pilihan'),
+            ...ReviewAction::columns(),
             TextColumn::make('status')->label('Status')->badge()->formatStateUsing(fn () => 'Draf'),
         ])->recordActions([
+            ReviewAction::make(),
             EditAction::make()->label('Ubah')
                 ->mutateRecordDataUsing(fn (array $data, SimulationCase $record) => array_replace($data, [
                     'hidden_facts' => $record->hidden_facts, 'required_evidence' => $record->required_evidence, 'choices' => $record->editorData(),

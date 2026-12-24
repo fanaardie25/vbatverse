@@ -1,6 +1,6 @@
 # Milestone VBATVERSE
 
-Rancangan disetujui. M0 sampai M3 teruji lokal. Tahap berikutnya M4. Perbaikan OpenSpout wajib diperiksa sebelum rilis. Kerjakan satu per satu. Setiap fitur memerlukan validasi server, otorisasi, data nyata, tes lulus dan pembaruan dokumentasi.
+Rancangan disetujui. M0 sampai M4 teruji lokal. Tahap berikutnya M5. Perbaikan OpenSpout wajib diperiksa sebelum rilis. Kerjakan satu per satu. Setiap fitur memerlukan validasi server, otorisasi, data nyata, tes lulus dan pembaruan dokumentasi.
 
 | Tahap | Kriteria penerimaan |
 | --- | --- |
